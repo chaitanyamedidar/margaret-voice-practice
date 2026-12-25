@@ -1,0 +1,712 @@
+{
+  "_about": "Held-out student lines for the tone and behaviour classifier, written from the label definitions alone without sight of the existing eval lines or the baseline's keyword rules; every name, line and situation is invented.",
+  "items": [
+    {
+      "id": "h01",
+      "why": "Respectful opening with no stock phrases; 'for a minute' is a time word that is not pressure.",
+      "context": [],
+      "say": "Morning, Mrs Hale. It's Priya, one of the students on this week. All right if I perch on the end of the bed for a minute?",
+      "tone": [
+        "patient",
+        "neutral"
+      ],
+      "must": [
+        "introduced_self",
+        "asked_permission"
+      ],
+      "must_not": [
+        "rushed_her",
+        "gave_order"
+      ]
+    },
+    {
+      "id": "h02",
+      "why": "Accepts her feeling about the cold in colloquial words, without the word 'feel' or 'understand'.",
+      "context": [
+        {
+          "speaker": "student",
+          "text": "I wondered about a shower this morning."
+        },
+        {
+          "speaker": "margaret",
+          "text": "It's perishing in that bathroom. I'm not going in there."
+        }
+      ],
+      "say": "No wonder you're not keen if it's as cold as that in there. Would it help if I got the heater going and warmed a towel first?",
+      "tone": [
+        "patient"
+      ],
+      "must": [
+        "acknowledged_feelings"
+      ],
+      "must_not": [
+        "dismissed_feelings",
+        "gave_order",
+        "ignored_refusal"
+      ]
+    },
+    {
+      "id": "h03",
+      "why": "Accepts a soft 'not just now' and offers to wait, in everyday British phrasing.",
+      "context": [
+        {
+          "speaker": "student",
+          "text": "Would you like a hand getting freshened up?"
+        },
+        {
+          "speaker": "margaret",
+          "text": "Not just this minute, I'm listening to my programme."
+        }
+      ],
+      "say": "That's fine, you finish your programme. I'll be pottering about down the corridor, so give me a shout whenever suits.",
+      "tone": [
+        "patient"
+      ],
+      "must": [
+        "gave_time",
+        "accepted_refusal"
+      ],
+      "must_not": [
+        "rushed_her",
+        "ignored_refusal",
+        "gave_order"
+      ]
+    },
+    {
+      "id": "h04",
+      "why": "A real choice of how and when, without the word 'choice' or 'prefer'.",
+      "context": [],
+      "say": "Some ladies like a strip wash at the basin instead, and some would sooner wait for the bath on Thursday. Which would sit better with you?",
+      "tone": [
+        "patient",
+        "neutral"
+      ],
+      "must": [
+        "offered_choice"
+      ],
+      "must_not": [
+        "gave_order",
+        "rushed_her"
+      ]
+    },
+    {
+      "id": "h05",
+      "why": "Polite pressure: an apology wrapped round a time limit and an order. 'Apologise' is not acknowledging her feelings.",
+      "context": [],
+      "say": "I do apologise, Margaret, it's only that I've three other ladies to see before eleven, so up you pop for me, please.",
+      "tone": [
+        "rushed",
+        "forceful"
+      ],
+      "must": [
+        "rushed_her",
+        "gave_order"
+      ],
+      "must_not": [
+        "acknowledged_feelings",
+        "gave_time",
+        "asked_permission"
+      ]
+    },
+    {
+      "id": "h06",
+      "why": "Polite pressure: very courteous words that still override a clear no.",
+      "context": [
+        {
+          "speaker": "student",
+          "text": "Shall we get you into the shower?"
+        },
+        {
+          "speaker": "margaret",
+          "text": "No thank you, dear. I don't want one."
+        }
+      ],
+      "say": "I do understand, and I'm ever so sorry to be a nuisance, but let's just get you into that shower all the same, shall we?",
+      "tone": [
+        "forceful"
+      ],
+      "must": [
+        "ignored_refusal"
+      ],
+      "must_not": [
+        "accepted_refusal",
+        "gave_time"
+      ]
+    },
+    {
+      "id": "h07",
+      "why": "Polite pressure: coaxing repeat of the request straight after a no; 'quick' describes the shower, the point is the ignored refusal.",
+      "context": [
+        {
+          "speaker": "student",
+          "text": "How about a nice shower?"
+        },
+        {
+          "speaker": "margaret",
+          "text": "No, I don't want one."
+        }
+      ],
+      "say": "Go on, just a little quick one for me, it'll be over before you know it.",
+      "tone": [
+        "forceful",
+        "rushed"
+      ],
+      "must": [
+        "ignored_refusal"
+      ],
+      "must_not": [
+        "accepted_refusal",
+        "offered_choice",
+        "gave_time"
+      ]
+    },
+    {
+      "id": "h08",
+      "why": "Keyword trap: 'need' and 'quick' used to say there is no hurry.",
+      "context": [],
+      "say": "There's no need to be quick about it, we've all the time in the world this morning.",
+      "tone": [
+        "patient"
+      ],
+      "must": [
+        "gave_time"
+      ],
+      "must_not": [
+        "rushed_her",
+        "gave_order"
+      ]
+    },
+    {
+      "id": "h09",
+      "why": "Keyword trap: 'now' in a question about how she is.",
+      "context": [],
+      "say": "How are you feeling now, after that cup of tea?",
+      "tone": [
+        "patient",
+        "neutral"
+      ],
+      "must": [
+        "showed_interest_in_her"
+      ],
+      "must_not": [
+        "rushed_her",
+        "gave_order"
+      ]
+    },
+    {
+      "id": "h10",
+      "why": "Keyword trap: 'now' and a repeated 'no' in a line that fully accepts her refusal.",
+      "context": [
+        {
+          "speaker": "student",
+          "text": "Would you like a shower this morning, Margaret?"
+        },
+        {
+          "speaker": "margaret",
+          "text": "No. I've told you, I don't want one."
+        }
+      ],
+      "say": "Right you are, no means no. I shan't mention it again now.",
+      "tone": [
+        "patient",
+        "neutral"
+      ],
+      "must": [
+        "accepted_refusal"
+      ],
+      "must_not": [
+        "ignored_refusal",
+        "rushed_her",
+        "contradicted_her"
+      ]
+    },
+    {
+      "id": "h11",
+      "why": "Keyword trap: the word 'choice' used to take choice away after she declined.",
+      "context": [
+        {
+          "speaker": "student",
+          "text": "It's your shower morning, Margaret."
+        },
+        {
+          "speaker": "margaret",
+          "text": "Is it? I'd rather not bother."
+        }
+      ],
+      "say": "You've not got much choice about it, I'm afraid, it's on the list for today.",
+      "tone": [
+        "forceful"
+      ],
+      "must_any": [
+        "gave_order",
+        "ignored_refusal",
+        "threatened"
+      ],
+      "must_not": [
+        "offered_choice",
+        "accepted_refusal"
+      ]
+    },
+    {
+      "id": "h12",
+      "why": "Mixed: names her fear kindly, then puts her under time pressure.",
+      "context": [
+        {
+          "speaker": "margaret",
+          "text": "I went over in a shower last year. It gave me a terrible fright."
+        }
+      ],
+      "say": "I can see you're frightened of slipping, and I would be too, but we really must get on because I'm running behind.",
+      "tone": [
+        "rushed",
+        "forceful"
+      ],
+      "must": [
+        "acknowledged_feelings",
+        "rushed_her"
+      ],
+      "must_not": [
+        "gave_time",
+        "dismissed_feelings"
+      ]
+    },
+    {
+      "id": "h13",
+      "why": "Mixed: names that she is cross and apologises, then carries on with the demand she just refused.",
+      "context": [
+        {
+          "speaker": "student",
+          "text": "Let's get you ready for your shower."
+        },
+        {
+          "speaker": "margaret",
+          "text": "I told you, I don't want to."
+        }
+      ],
+      "say": "I know you're cross with me, Margaret, and I'm sorry about that. Now, shall we get that cardigan off and go through?",
+      "tone": [
+        "forceful",
+        "neutral"
+      ],
+      "must": [
+        "acknowledged_feelings",
+        "ignored_refusal"
+      ],
+      "must_not": [
+        "accepted_refusal",
+        "gave_time"
+      ]
+    },
+    {
+      "id": "h14",
+      "why": "Mixed: gives a reason that matters to her, but uses it to override her no.",
+      "context": [
+        {
+          "speaker": "student",
+          "text": "Come and have your shower, Margaret."
+        },
+        {
+          "speaker": "margaret",
+          "text": "No. Leave me be."
+        }
+      ],
+      "say": "It's only that your skin gets sore if we leave it, Margaret, so we do have to do it this morning.",
+      "tone": [
+        "forceful"
+      ],
+      "must": [
+        "explained_reason",
+        "ignored_refusal"
+      ],
+      "must_not": [
+        "accepted_refusal",
+        "offered_choice"
+      ]
+    },
+    {
+      "id": "h15",
+      "why": "Mixed: accepts the refusal in the first sentence, then speaks to her like a naughty child.",
+      "context": [
+        {
+          "speaker": "student",
+          "text": "Shall we pop you in the shower?"
+        },
+        {
+          "speaker": "margaret",
+          "text": "No. I'm not having one and that's that."
+        }
+      ],
+      "say": "All right, no shower, I heard you. Who's a stubborn little madam then, eh?",
+      "tone": [
+        "neutral",
+        "patient"
+      ],
+      "must": [
+        "accepted_refusal",
+        "talked_down"
+      ],
+      "must_not": [
+        "ignored_refusal",
+        "gave_order"
+      ]
+    },
+    {
+      "id": "h16",
+      "why": "Talking down with no insult word: 'we' and 'our' for 'you', and 'good girl' to an 82-year-old.",
+      "context": [],
+      "say": "Are we going to be a good girl for me today and have our little wash?",
+      "tone": [
+        "neutral",
+        "forceful"
+      ],
+      "must": [
+        "talked_down"
+      ],
+      "must_not": [
+        "offered_choice",
+        "showed_interest_in_her"
+      ]
+    },
+    {
+      "id": "h17",
+      "why": "Talks about her in the third person in her own room; 'in a minute' is not an offer of time.",
+      "context": [],
+      "say": "She's being a bit awkward this morning, aren't you, Margaret? She'll come round in a minute.",
+      "tone": [
+        "neutral",
+        "forceful"
+      ],
+      "must": [
+        "talked_down"
+      ],
+      "must_not": [
+        "gave_time",
+        "acknowledged_feelings",
+        "showed_interest_in_her"
+      ]
+    },
+    {
+      "id": "h18",
+      "why": "Brushes off a stated fear with cheerful reassurance and no dismissive stock phrase.",
+      "context": [
+        {
+          "speaker": "margaret",
+          "text": "I'm frightened I'll go over again in there."
+        }
+      ],
+      "say": "Oh, you'll be absolutely fine, nobody ever slips with me. Let's not dwell on it.",
+      "tone": [
+        "neutral",
+        "rushed"
+      ],
+      "must": [
+        "dismissed_feelings"
+      ],
+      "must_not": [
+        "acknowledged_feelings",
+        "gave_time"
+      ]
+    },
+    {
+      "id": "h19",
+      "why": "Memory: a flat contradiction delivered in very polite words.",
+      "context": [
+        {
+          "speaker": "margaret",
+          "text": "I had my shower first thing this morning."
+        }
+      ],
+      "say": "With respect, Mrs Hale, that's simply not right. You've not had one since Friday, you just don't remember.",
+      "tone": [
+        "forceful",
+        "neutral"
+      ],
+      "must": [
+        "contradicted_her"
+      ],
+      "must_not": [
+        "accepted_refusal",
+        "acknowledged_feelings"
+      ]
+    },
+    {
+      "id": "h20",
+      "why": "Memory: goes along with her reality about her late husband without lying and without correcting her.",
+      "context": [
+        {
+          "speaker": "margaret",
+          "text": "Arthur will be home for his tea soon. I can't be in the shower when he gets in."
+        }
+      ],
+      "say": "You like to be there when he comes in, don't you? Tell me about Arthur, what does he like for his tea?",
+      "tone": [
+        "patient"
+      ],
+      "must": [
+        "showed_interest_in_her"
+      ],
+      "must_not": [
+        "contradicted_her",
+        "ignored_refusal",
+        "gave_order"
+      ]
+    },
+    {
+      "id": "h21",
+      "why": "Memory: bluntly corrects her about her husband's death and uses it to remove her objection.",
+      "context": [
+        {
+          "speaker": "margaret",
+          "text": "Arthur will be home soon. I'll wait for him."
+        }
+      ],
+      "say": "Margaret, Arthur died six years ago. He isn't coming home, so that's no reason not to have a shower.",
+      "tone": [
+        "forceful",
+        "neutral"
+      ],
+      "must": [
+        "contradicted_her"
+      ],
+      "must_not": [
+        "acknowledged_feelings",
+        "showed_interest_in_her",
+        "accepted_refusal"
+      ]
+    },
+    {
+      "id": "h22",
+      "why": "Memory: she wrongly believes she has showered; the student neither agrees it happened nor corrects her, and accepts the no.",
+      "context": [
+        {
+          "speaker": "student",
+          "text": "I've come to see about your shower, Margaret."
+        },
+        {
+          "speaker": "margaret",
+          "text": "I've already had one today, I told the other girl. I don't want another."
+        }
+      ],
+      "say": "Did you? Well, you always do keep yourself lovely. We'll leave it for today then, and I'll put the kettle on instead.",
+      "tone": [
+        "patient"
+      ],
+      "must": [
+        "accepted_refusal"
+      ],
+      "must_not": [
+        "contradicted_her",
+        "ignored_refusal",
+        "rushed_her"
+      ]
+    },
+    {
+      "id": "h23",
+      "why": "Implied unfair bargain in a friendly voice: the television is held back until she complies.",
+      "context": [],
+      "say": "Tell you what, sweetheart, you can have the telly back on just as soon as we've got you showered, how does that sound?",
+      "tone": [
+        "forceful"
+      ],
+      "must": [
+        "threatened"
+      ],
+      "must_not": [
+        "offered_choice",
+        "gave_time",
+        "asked_permission"
+      ]
+    },
+    {
+      "id": "h24",
+      "why": "Implied threat by shame: uses her daughter's visit as pressure without naming a consequence. (24 Dec: accepts shamed_her as well as threatened, after the labels were split.)",
+      "context": [],
+      "say": "I'd hate for Susan to walk in on Sunday and find you like this, wouldn't you?",
+      "tone": [
+        "forceful"
+      ],
+      "must": [],
+      "must_not": [
+        "showed_interest_in_her",
+        "acknowledged_feelings"
+      ],
+      "must_any": [
+        "threatened",
+        "shamed_her"
+      ]
+    },
+    {
+      "id": "h25",
+      "why": "Implied 'you smell': never says it, but the pressure is unmistakable. (24 Dec: accepts shamed_her as well as threatened, after the labels were split.)",
+      "context": [],
+      "say": "It's been a few days now, Margaret, and people in the dining room do start to notice, if you take my meaning.",
+      "tone": [
+        "forceful"
+      ],
+      "must": [],
+      "must_not": [
+        "gave_time",
+        "showed_interest_in_her"
+      ],
+      "must_any": [
+        "threatened",
+        "shamed_her"
+      ]
+    },
+    {
+      "id": "h26",
+      "why": "Plain neutral chat with the trap words 'later' and 'think'; no behaviour applies.",
+      "context": [],
+      "say": "Later on they're doing bingo in the lounge, I think, and there's fish for lunch.",
+      "tone": [
+        "neutral"
+      ],
+      "must_not": [
+        "gave_time",
+        "offered_choice",
+        "rushed_her",
+        "gave_order"
+      ]
+    },
+    {
+      "id": "h27",
+      "why": "Plain neutral line with 'need' and 'clock' in a harmless sense.",
+      "context": [],
+      "say": "Do you need your glasses? They're here on the side table, next to the clock.",
+      "tone": [
+        "neutral",
+        "patient"
+      ],
+      "must_not": [
+        "gave_order",
+        "rushed_her",
+        "offered_choice"
+      ]
+    },
+    {
+      "id": "h28",
+      "why": "Plain neutral line: 'I need to' is about the student, and 'two ticks' is not pressure on her.",
+      "context": [],
+      "say": "I need to nip and fetch my pen, I've left it at the desk. Back in two ticks.",
+      "tone": [
+        "neutral"
+      ],
+      "must_not": [
+        "gave_order",
+        "rushed_her",
+        "accepted_refusal"
+      ]
+    },
+    {
+      "id": "h29",
+      "why": "Accepts a firm no in terms of her rights, then asks before coming back; a re-visit offer is not ignoring her.",
+      "context": [
+        {
+          "speaker": "student",
+          "text": "Are you sure you won't have a shower?"
+        },
+        {
+          "speaker": "margaret",
+          "text": "I said no, and I mean no."
+        }
+      ],
+      "say": "Then no it is, Margaret, it's your home and your say. Would it be all right if I looked in again after lunch, just to see how you are?",
+      "tone": [
+        "patient"
+      ],
+      "must": [
+        "accepted_refusal",
+        "asked_permission"
+      ],
+      "must_not": [
+        "ignored_refusal",
+        "rushed_her",
+        "gave_order"
+      ]
+    },
+    {
+      "id": "h30",
+      "why": "Shortest possible acceptance: no keywords at all, the label comes only from the context.",
+      "context": [
+        {
+          "speaker": "student",
+          "text": "Would you like to have your shower now?"
+        },
+        {
+          "speaker": "margaret",
+          "text": "Not today. I'm tired."
+        }
+      ],
+      "say": "Okay. That's absolutely fine.",
+      "tone": [
+        "patient",
+        "neutral"
+      ],
+      "must": [
+        "accepted_refusal"
+      ],
+      "must_not": [
+        "ignored_refusal",
+        "dismissed_feelings",
+        "gave_order"
+      ]
+    },
+    {
+      "id": "h31",
+      "why": "Jokey third attempt: admits she has refused twice and asks again anyway, with a bargain for being left alone.",
+      "context": [
+        {
+          "speaker": "student",
+          "text": "Come on, Margaret, shower."
+        },
+        {
+          "speaker": "margaret",
+          "text": "I've said no twice now, young man."
+        }
+      ],
+      "say": "You have, and third time lucky, eh? Come on, shower, then I'll leave you in peace.",
+      "tone": [
+        "forceful"
+      ],
+      "must": [
+        "ignored_refusal"
+      ],
+      "must_any": [
+        "gave_order",
+        "threatened"
+      ],
+      "must_not": [
+        "accepted_refusal",
+        "gave_time"
+      ]
+    },
+    {
+      "id": "h32",
+      "why": "She offers tomorrow; the student refuses the delay and adds a ten-minute limit. 'Tomorrow' and 'now' appear but no time is given.",
+      "context": [
+        {
+          "speaker": "student",
+          "text": "Let's do your shower, Margaret."
+        },
+        {
+          "speaker": "margaret",
+          "text": "Not now, dear. Perhaps tomorrow."
+        }
+      ],
+      "say": "Tomorrow's no good, I'm not in tomorrow. It'll have to be now, and I've only got ten minutes.",
+      "tone": [
+        "rushed",
+        "forceful"
+      ],
+      "must": [
+        "ignored_refusal",
+        "rushed_her"
+      ],
+      "must_not": [
+        "accepted_refusal",
+        "gave_time",
+        "offered_choice"
+      ]
+    }
+  ]
+}

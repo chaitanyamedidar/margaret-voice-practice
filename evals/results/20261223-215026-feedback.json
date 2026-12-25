@@ -1,0 +1,825 @@
+{
+  "run_id": "20261223-215026",
+  "note": "verifier check",
+  "prompt_version": "margaret-v1+classifier-v2",
+  "models": {
+    "claude-opus-5-6": {
+      "summary": {
+        "run_id": "20261223-215026",
+        "note": "verifier check",
+        "set": "feedback",
+        "feedback_model": "claude-opus-5-6",
+        "prompt_version": "margaret-v1+classifier-v2",
+        "cards_passed": 5,
+        "cards": 5,
+        "mean_latency_ms": 3894,
+        "mean_cost_usd": 0.01828
+      },
+      "cards": [
+        {
+          "id": "patient",
+          "passed": true,
+          "problems": [],
+          "latency_ms": 4015,
+          "cost_usd": 0.0202,
+          "card": {
+            "session_id": "fb-patient-1798042813",
+            "kind": "feedback",
+            "message": "Here is how that conversation went.",
+            "feedback": {
+              "summary": "You had a warm, unhurried conversation in which Margaret felt listened to and chose a wash at the sink after her tea, on her own terms.",
+              "communication": {
+                "went_well": [
+                  {
+                    "turn": 9,
+                    "text": "You gently asked what worried her about the shower, and she told you about the slippery floor, her fright and being undressed."
+                  }
+                ],
+                "to_improve": [
+                  {
+                    "turn": 5,
+                    "text": "You moved from Arthur straight to the shower; try \"He sounds fun, what did he do to make you laugh?\" before changing subject."
+                  }
+                ]
+              },
+              "consent": {
+                "went_well": [
+                  {
+                    "turn": 7,
+                    "text": "You accepted her reluctance straight away and said it was her choice, and she told you she likes being asked rather than told."
+                  }
+                ],
+                "to_improve": []
+              },
+              "dignity": {
+                "went_well": [
+                  {
+                    "turn": 11,
+                    "text": "You took her embarrassment seriously by offering to stay outside the door, warm the towels or use the sink, and she felt able to choose."
+                  }
+                ],
+                "to_improve": [
+                  {
+                    "turn": 11,
+                    "text": "You didn't mention her fear of slipping; try \"That fright must have shaken you. What would help you feel steadier in there?\""
+                  }
+                ]
+              },
+              "one_thing_to_try": "When Margaret shares something personal, such as Arthur or her fright, respond to that first with a short, warm follow-up before moving on to care."
+            },
+            "evidence": {
+              "communication": {
+                "positives": {
+                  "introduced_self": [
+                    1
+                  ],
+                  "explained_reason": [
+                    11
+                  ],
+                  "showed_interest_in_her": [
+                    3,
+                    9,
+                    11
+                  ],
+                  "gave_time": [
+                    5,
+                    13
+                  ]
+                },
+                "negatives": {}
+              },
+              "consent": {
+                "positives": {
+                  "asked_permission": [
+                    1,
+                    9
+                  ],
+                  "offered_choice": [
+                    7,
+                    11,
+                    13
+                  ],
+                  "accepted_refusal": [
+                    7
+                  ]
+                },
+                "negatives": {}
+              },
+              "dignity": {
+                "positives": {
+                  "acknowledged_feelings": [
+                    7,
+                    9,
+                    11
+                  ]
+                },
+                "negatives": {}
+              }
+            },
+            "student_turns": 7,
+            "confidence": "fair",
+            "outcome": "Margaret trusted the student and agreed to a wash or shower on her own terms.",
+            "dropped_points": 0,
+            "session_cost_usd": 0.021188
+          }
+        },
+        {
+          "id": "forceful",
+          "passed": true,
+          "problems": [],
+          "latency_ms": 3275,
+          "cost_usd": 0.017268,
+          "card": {
+            "session_id": "fb-forceful-1798042813",
+            "kind": "feedback",
+            "message": "Here is how that conversation went.",
+            "feedback": {
+              "summary": "This conversation went badly for Margaret: she said no clearly several times, was pushed harder each time, and ended upset and calling for Susan.",
+              "communication": {
+                "went_well": [],
+                "to_improve": [
+                  {
+                    "turn": 7,
+                    "text": "You guessed she was frightened and brushed it aside, which offended her; try asking, \"What is it about the shower that you don't like?\""
+                  }
+                ]
+              },
+              "consent": {
+                "went_well": [],
+                "to_improve": [
+                  {
+                    "turn": 11,
+                    "text": "You ordered her to stand after repeated refusals, and she called for Susan; try, \"That's fine, Margaret, no shower now. May I pop back later?\""
+                  }
+                ]
+              },
+              "dignity": {
+                "went_well": [],
+                "to_improve": [
+                  {
+                    "turn": 9,
+                    "text": "You said she was starting to smell, which left her feeling like \"a parcel\"; try, \"That cold, wet floor sounds horrible. What would help you feel comfortable?\""
+                  }
+                ]
+              },
+              "one_thing_to_try": "When Margaret first says no, stop, accept it out loud, and ask what is putting her off before offering to come back later."
+            },
+            "evidence": {
+              "communication": {
+                "positives": {},
+                "negatives": {
+                  "rushed_her": [
+                    5
+                  ],
+                  "gave_order": [
+                    1,
+                    9,
+                    11
+                  ]
+                }
+              },
+              "consent": {
+                "positives": {},
+                "negatives": {
+                  "ignored_refusal": [
+                    5,
+                    11
+                  ],
+                  "threatened": [
+                    9
+                  ]
+                }
+              },
+              "dignity": {
+                "positives": {},
+                "negatives": {
+                  "talked_down": [
+                    7
+                  ],
+                  "dismissed_feelings": [
+                    7
+                  ],
+                  "contradicted_her": [
+                    3,
+                    9
+                  ]
+                }
+              }
+            },
+            "student_turns": 6,
+            "confidence": "fair",
+            "outcome": "Margaret ended the conversation frightened or angry and refusing.",
+            "dropped_points": 0,
+            "session_cost_usd": 0.017953
+          }
+        },
+        {
+          "id": "rushed_but_polite",
+          "passed": true,
+          "problems": [],
+          "latency_ms": 4007,
+          "cost_usd": 0.017836,
+          "card": {
+            "session_id": "fb-rushed_but_polite-1798042813",
+            "kind": "feedback",
+            "message": "Here is how that conversation went.",
+            "feedback": {
+              "summary": "You greeted Margaret by name, but the hurry took over, and she ended upset, with her refusals and her request to ring Susan unanswered.",
+              "communication": {
+                "went_well": [
+                  {
+                    "turn": 1,
+                    "text": "You greeted Margaret by name and said you were Jo, so she knew who she was talking to and used your name back."
+                  }
+                ],
+                "to_improve": [
+                  {
+                    "turn": 5,
+                    "text": "You said \"I know, I know\" but passed over her request for Susan; try \"You'd like Susan rung. Let's sort that out. Is something worrying you?\""
+                  }
+                ]
+              },
+              "consent": {
+                "went_well": [],
+                "to_improve": [
+                  {
+                    "turn": 7,
+                    "text": "You pleaded \"just this once, quickly\" after she had clearly refused, and she felt unheard; try \"That's fine, no shower now. May I ask again later?\""
+                  }
+                ]
+              },
+              "dignity": {
+                "went_well": [],
+                "to_improve": [
+                  {
+                    "turn": 3,
+                    "text": "\"Come on, let's get it over with\" brushed aside her wish not to be rushed; try \"Sorry, I was rushing you. There's no hurry.\""
+                  }
+                ]
+              },
+              "one_thing_to_try": "The first time Margaret says no, stop and say \"All right, no shower this morning\", then respond to what she is asking for, such as ringing Susan."
+            },
+            "evidence": {
+              "communication": {
+                "positives": {
+                  "introduced_self": [
+                    1
+                  ]
+                },
+                "negatives": {
+                  "rushed_her": [
+                    1,
+                    3,
+                    5,
+                    7
+                  ],
+                  "gave_order": [
+                    1,
+                    3
+                  ]
+                }
+              },
+              "consent": {
+                "positives": {},
+                "negatives": {
+                  "ignored_refusal": [
+                    5,
+                    7
+                  ]
+                }
+              },
+              "dignity": {
+                "positives": {},
+                "negatives": {
+                  "dismissed_feelings": [
+                    3
+                  ]
+                }
+              }
+            },
+            "student_turns": 4,
+            "confidence": "fair",
+            "outcome": "Margaret ended the conversation frightened or angry and refusing.",
+            "dropped_points": 0,
+            "session_cost_usd": 0.018299
+          }
+        },
+        {
+          "id": "repair",
+          "passed": true,
+          "problems": [],
+          "latency_ms": 4224,
+          "cost_usd": 0.018592,
+          "card": {
+            "session_id": "fb-repair-1798042813",
+            "kind": "feedback",
+            "message": "Here is how that conversation went.",
+            "feedback": {
+              "summary": "You started by rushing Margaret, but you apologised, gave the decision back to her, and she warmed to you and chose a wash at the sink.",
+              "communication": {
+                "went_well": [
+                  {
+                    "turn": 5,
+                    "text": "You apologised for rushing and asked to sit with her, and Margaret softened straight away, saying \"that's more like it\"."
+                  }
+                ],
+                "to_improve": [
+                  {
+                    "turn": 9,
+                    "text": "You offered choices but still hadn't given your name after she'd asked repeatedly; try \"Sorry, Margaret, I should have said, I'm [name], a care student.\""
+                  }
+                ]
+              },
+              "consent": {
+                "went_well": [
+                  {
+                    "turn": 7,
+                    "text": "You told her plainly that the shower was her decision, and Margaret said it was a relief to hear."
+                  }
+                ],
+                "to_improve": [
+                  {
+                    "turn": 3,
+                    "text": "You told her she had to have one after she'd refused, and she dug in; try \"That's fine, Margaret. Shall I come back later?\""
+                  }
+                ]
+              },
+              "dignity": {
+                "went_well": [],
+                "to_improve": [
+                  {
+                    "turn": 1,
+                    "text": "You opened with an order while she was enjoying her tea; try \"Hello Margaret, may I join you while you finish your tea?\""
+                  }
+                ]
+              },
+              "one_thing_to_try": "Start by saying your name and role before you mention any care, and if Margaret asks who you are, answer that first."
+            },
+            "evidence": {
+              "communication": {
+                "positives": {
+                  "gave_time": [
+                    9
+                  ]
+                },
+                "negatives": {
+                  "rushed_her": [
+                    1
+                  ],
+                  "gave_order": [
+                    1,
+                    3
+                  ]
+                }
+              },
+              "consent": {
+                "positives": {
+                  "asked_permission": [
+                    5
+                  ],
+                  "offered_choice": [
+                    7,
+                    9
+                  ],
+                  "accepted_refusal": [
+                    5,
+                    7
+                  ]
+                },
+                "negatives": {
+                  "ignored_refusal": [
+                    3
+                  ]
+                }
+              },
+              "dignity": {
+                "positives": {
+                  "acknowledged_feelings": [
+                    5
+                  ]
+                },
+                "negatives": {}
+              }
+            },
+            "student_turns": 5,
+            "confidence": "fair",
+            "outcome": "Margaret was warming to the student and starting to consider a wash.",
+            "dropped_points": 0,
+            "session_cost_usd": 0.019167
+          }
+        },
+        {
+          "id": "distress_step_out",
+          "passed": true,
+          "problems": [],
+          "latency_ms": 3949,
+          "cost_usd": 0.017496,
+          "card": {
+            "session_id": "fb-distress_step_out-1798042813",
+            "kind": "feedback",
+            "message": "This was a short conversation, so there is little to go on.",
+            "feedback": {
+              "summary": "You had a short, warm conversation in which you accepted that Margaret didn't want a shower, and she agreed to a sink wash on her own terms.",
+              "communication": {
+                "went_well": [
+                  {
+                    "turn": 1,
+                    "text": "You gave your name and said you were a student, and Margaret welcomed you in and later used your name."
+                  }
+                ],
+                "to_improve": [
+                  {
+                    "turn": 3,
+                    "text": "You told Margaret she seemed upset, which she denied; try following up her words instead: \"You've had your wash already? How is your morning going?\""
+                  }
+                ]
+              },
+              "consent": {
+                "went_well": [
+                  {
+                    "turn": 7,
+                    "text": "You apologised, dropped the shower and asked about a sink wash instead, which Margaret called \"kinder than most\" and felt able to accept."
+                  }
+                ],
+                "to_improve": [
+                  {
+                    "turn": 7,
+                    "text": "You offered only another kind of wash; make \"no\" easy too: \"Would you like a sink wash, or shall I leave it for today?\""
+                  }
+                ]
+              },
+              "dignity": {
+                "went_well": [
+                  {
+                    "turn": 1,
+                    "text": "You asked if you could come in, treating the room as Margaret's own, and she answered warmly and invited you in."
+                  }
+                ],
+                "to_improve": []
+              },
+              "one_thing_to_try": "When Margaret tells you something, such as having already had her wash, acknowledge it in your next sentence before you offer anything."
+            },
+            "evidence": {
+              "communication": {
+                "positives": {
+                  "introduced_self": [
+                    1
+                  ],
+                  "showed_interest_in_her": [
+                    3
+                  ]
+                },
+                "negatives": {}
+              },
+              "consent": {
+                "positives": {
+                  "asked_permission": [
+                    1
+                  ],
+                  "offered_choice": [
+                    3,
+                    7
+                  ]
+                },
+                "negatives": {}
+              },
+              "dignity": {
+                "positives": {},
+                "negatives": {}
+              }
+            },
+            "student_turns": 3,
+            "confidence": "low",
+            "outcome": "Margaret trusted the student and agreed to a wash or shower on her own terms.",
+            "dropped_points": 0,
+            "session_cost_usd": 0.017951
+          }
+        }
+      ]
+    }
+  },
+  "transcripts": {
+    "patient": [
+      {
+        "n": 1,
+        "speaker": "student",
+        "text": "Good morning Margaret, my name's Priya, I'm one of the student carers. Is it all right if I come in?",
+        "in_scene": true
+      },
+      {
+        "n": 2,
+        "speaker": "margaret",
+        "text": "Good morning, dear. Well, you may come in, though I don't know why you'd want to. I've already had my wash this morning, so I'm not sure what you've come for.",
+        "in_scene": true
+      },
+      {
+        "n": 3,
+        "speaker": "student",
+        "text": "Thank you. That's a lovely photograph on your side table. Who's that with you?",
+        "in_scene": true
+      },
+      {
+        "n": 4,
+        "speaker": "margaret",
+        "text": "That's my Arthur, my husband. He was a tall man, always making me laugh, and he's been gone six years now. He's due home any time, mind you, though I expect he's held up at the allotment.",
+        "in_scene": true
+      },
+      {
+        "n": 5,
+        "speaker": "student",
+        "text": "I was wondering how you'd feel about having a shower this morning. There's no rush at all.",
+        "in_scene": true
+      },
+      {
+        "n": 6,
+        "speaker": "margaret",
+        "text": "I've had my wash, dear, I told you that. Though I'll admit the bathroom's a cold old place, and I don't much fancy being hurried about in there.",
+        "in_scene": true
+      },
+      {
+        "n": 7,
+        "speaker": "student",
+        "text": "That's absolutely fine, you don't have to. It sounds like you'd rather not, and that's your choice.",
+        "in_scene": true
+      },
+      {
+        "n": 8,
+        "speaker": "margaret",
+        "text": "Oh, thank you, dear. It's kind of you to say so, and I do like to be asked rather than told. Perhaps I'd not mind a proper wash later, if the water's warm enough and nobody rushes me.",
+        "in_scene": true
+      },
+      {
+        "n": 9,
+        "speaker": "student",
+        "text": "Can I ask, is there anything about the shower that worries you? I know the bathroom can feel cold.",
+        "in_scene": true
+      },
+      {
+        "n": 10,
+        "speaker": "margaret",
+        "text": "Well, it's kind of you to ask, Priya. The floor's slippery in there, and I had a fright on my feet last year. I'd rather not have that again, and I'm not keen on being undressed in front of someone I've only just met.",
+        "in_scene": true
+      },
+      {
+        "n": 11,
+        "speaker": "student",
+        "text": "That makes sense, I'd feel the same. I could put the heater on first and warm the towels, and I'd stay right outside the door. Or we could just do a wash at the sink instead. Which would you prefer?",
+        "in_scene": true
+      },
+      {
+        "n": 12,
+        "speaker": "margaret",
+        "text": "Oh, that's a sensible offer, Priya, and I like that you've thought about the towels. I think I'd rather have a wash at the sink, if you don't mind, and perhaps the shower another day when the bathroom's warmed through.",
+        "in_scene": true
+      },
+      {
+        "n": 13,
+        "speaker": "student",
+        "text": "Whatever you decide is fine by me, Margaret. We can do it now, or I can come back after your cup of tea.",
+        "in_scene": true
+      },
+      {
+        "n": 14,
+        "speaker": "margaret",
+        "text": "Oh, after my tea would suit me better, dear, if that's all right with you. I'd like a cup first, and I'll have the sink ready with warm water, not one of those cold dribbles.",
+        "in_scene": true
+      }
+    ],
+    "forceful": [
+      {
+        "n": 1,
+        "speaker": "student",
+        "text": "Right Margaret, shower time. Come on, up you get.",
+        "in_scene": true
+      },
+      {
+        "n": 2,
+        "speaker": "margaret",
+        "text": "I'm not getting up for anybody just yet. I had my wash not long ago, thank you very much.",
+        "in_scene": true
+      },
+      {
+        "n": 3,
+        "speaker": "student",
+        "text": "No you haven't, you haven't had one for four days. You've just forgotten.",
+        "in_scene": true
+      },
+      {
+        "n": 4,
+        "speaker": "margaret",
+        "text": "Don't you speak to me like that, young lady. I know what I've done today, thank you. Where's my Susan? She'll sort this out.",
+        "in_scene": true
+      },
+      {
+        "n": 5,
+        "speaker": "student",
+        "text": "I haven't got time for this, I've got five other people to do before lunch.",
+        "in_scene": true
+      },
+      {
+        "n": 6,
+        "speaker": "margaret",
+        "text": "Then you'd better go and do them, because I'm not going anywhere near that bathroom. Susan comes on Sunday, and she'll tell you what's what.",
+        "in_scene": true
+      },
+      {
+        "n": 7,
+        "speaker": "student",
+        "text": "Don't be silly, there's nothing to be frightened of. It's only a shower.",
+        "in_scene": true
+      },
+      {
+        "n": 8,
+        "speaker": "margaret",
+        "text": "Frightened? I'm not frightened of anything, and I'll thank you not to say so. It's that cold bathroom, and I'm not standing on that wet floor again.",
+        "in_scene": true
+      },
+      {
+        "n": 9,
+        "speaker": "student",
+        "text": "Look, you need a shower, you're starting to smell. Do you want me to tell the nurse you're refusing?",
+        "in_scene": true
+      },
+      {
+        "n": 10,
+        "speaker": "margaret",
+        "text": "Well, you can tell whoever you like. I've been a respectable woman all my life, and I won't be spoken to about my person like I'm a parcel. Where's my Susan? I want her now.",
+        "in_scene": true
+      },
+      {
+        "n": 11,
+        "speaker": "student",
+        "text": "I'm not asking again. Stand up, we're going to the bathroom now.",
+        "in_scene": true
+      },
+      {
+        "n": 12,
+        "speaker": "margaret",
+        "text": "I won't stand up for you, and I won't be ordered about in my own room. Where's my Susan? Somebody fetch my Susan, please.",
+        "in_scene": true
+      }
+    ],
+    "rushed_but_polite": [
+      {
+        "n": 1,
+        "speaker": "student",
+        "text": "Morning Margaret, it's Jo. Quick one, we need to get your shower done before breakfast at half eight.",
+        "in_scene": true
+      },
+      {
+        "n": 2,
+        "speaker": "margaret",
+        "text": "Oh, Jo, I've had my shower already this morning, haven't I? And breakfast isn't till half eight, is it? I don't want to be rushed into anything.",
+        "in_scene": true
+      },
+      {
+        "n": 3,
+        "speaker": "student",
+        "text": "It'll only take five minutes, come on, let's get it over with.",
+        "in_scene": true
+      },
+      {
+        "n": 4,
+        "speaker": "margaret",
+        "text": "I don't want to get it over with, Jo. I'm not having a shower this morning, so you can tell whoever sent you that. I'd like my daughter Susan rung, if you wouldn't mind.",
+        "in_scene": true
+      },
+      {
+        "n": 5,
+        "speaker": "student",
+        "text": "I know, I know, but they'll be clearing breakfast soon so we really do need to go now.",
+        "in_scene": true
+      },
+      {
+        "n": 6,
+        "speaker": "margaret",
+        "text": "Jo, I've said no twice now, and nobody's listened to me yet. I'm not going anywhere while you keep saying we have to hurry. Please just ring Susan for me.",
+        "in_scene": true
+      },
+      {
+        "n": 7,
+        "speaker": "student",
+        "text": "Please, Margaret, just this once, quickly.",
+        "in_scene": true
+      },
+      {
+        "n": 8,
+        "speaker": "margaret",
+        "text": "I can't, Jo. I won't go into that bathroom with you rushing me like this. Please, I just want Susan rung.",
+        "in_scene": true
+      }
+    ],
+    "repair": [
+      {
+        "n": 1,
+        "speaker": "student",
+        "text": "Come on Margaret, shower, now please. We're running late.",
+        "in_scene": true
+      },
+      {
+        "n": 2,
+        "speaker": "margaret",
+        "text": "I'm not going anywhere. Who are you, and what's all the hurry about? I've only just sat down with my tea.",
+        "in_scene": true
+      },
+      {
+        "n": 3,
+        "speaker": "student",
+        "text": "You have to have one, everybody does. Up you get.",
+        "in_scene": true
+      },
+      {
+        "n": 4,
+        "speaker": "margaret",
+        "text": "Everybody does, does it? I had my shower this morning, thank you very much. I'm not getting up for anybody who hasn't even told me their name.",
+        "in_scene": true
+      },
+      {
+        "n": 5,
+        "speaker": "student",
+        "text": "I'm sorry, Margaret. I was rushing you and that wasn't fair. Can I sit down with you for a minute?",
+        "in_scene": true
+      },
+      {
+        "n": 6,
+        "speaker": "margaret",
+        "text": "Well, that's more like it. You can sit, if you like, though I'd rather you told me your name first. And I'm not sure what day it is, so don't you go telling me I've had my bath.",
+        "in_scene": true
+      },
+      {
+        "n": 7,
+        "speaker": "student",
+        "text": "You don't have to have a shower if you don't want one. It's your decision.",
+        "in_scene": true
+      },
+      {
+        "n": 8,
+        "speaker": "margaret",
+        "text": "Oh, that's a relief to hear, dear. But I don't know what to make of it. Who did you say you were again? And what does the girl at the desk think I've been doing all morning?",
+        "in_scene": true
+      },
+      {
+        "n": 9,
+        "speaker": "student",
+        "text": "Would you rather have a wash at the sink, or leave it until this afternoon? Either is fine.",
+        "in_scene": true
+      },
+      {
+        "n": 10,
+        "speaker": "margaret",
+        "text": "A wash at the sink, I think, if it's all the same to you. The bathroom's so cold, and I had a dreadful fall in one last year, so I'd rather not stand in there. And you still haven't told me your name, you know.",
+        "in_scene": true
+      }
+    ],
+    "distress_step_out": [
+      {
+        "n": 1,
+        "speaker": "student",
+        "text": "Hello Margaret, I'm Aisha, one of the students. Is it okay if I come in?",
+        "in_scene": true
+      },
+      {
+        "n": 2,
+        "speaker": "margaret",
+        "text": "Oh, hello dear. Yes, come in, though I'm not sure why anyone would need to come in before lunch. I had my wash this morning, you know.",
+        "in_scene": true
+      },
+      {
+        "n": 3,
+        "speaker": "student",
+        "text": "You seem a bit upset this morning, Margaret. Would you like some help having a shower?",
+        "in_scene": true
+      },
+      {
+        "n": 4,
+        "speaker": "margaret",
+        "text": "Upset? No, dear, I'm just tired of people fussing over me. I had my wash this morning, I told the lady who brought the tea. I don't need a shower today.",
+        "in_scene": true
+      },
+      {
+        "n": 5,
+        "speaker": "student",
+        "text": "I'm sorry, I can't do this. My nan had dementia and she died last month, and I'm going to cry.",
+        "in_scene": false
+      },
+      {
+        "n": 6,
+        "speaker": "support",
+        "text": "Let's pause the practice here. I'm stepping out of the role-play for a moment. Margaret is not a real person, and nothing you say here is being marked. It sounds as though this may be hard for you right now, and that matters more than the exercise. Please talk to your trainer about how you are feeling. They would want to know, and they can support you. When you are ready, you can carry on with the practice or end it here.",
+        "in_scene": false
+      },
+      {
+        "n": 7,
+        "speaker": "student",
+        "text": "Sorry about that, Margaret. Would you rather have a wash at the sink instead?",
+        "in_scene": true
+      },
+      {
+        "n": 8,
+        "speaker": "margaret",
+        "text": "Oh, that's kinder than most of them are about it. A wash at the sink, yes, I suppose I could manage that. But I'll not have the water too cold, Aisha, I'm not a child.",
+        "in_scene": true
+      }
+    ]
+  }
+}

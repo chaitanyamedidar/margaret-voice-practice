@@ -1,0 +1,824 @@
+{
+  "run_id": "20261223-214414",
+  "note": "noise check classifier-v1 text (temporary revert)",
+  "file": "heldout.json",
+  "prompt_version": "margaret-v1+classifier-v2",
+  "model": {
+    "classifier": "claude-haiku-5-5",
+    "correct": 26,
+    "n": 32,
+    "distress_false_alarms": 0,
+    "errors_by_cause": {
+      "wrong tone": 5,
+      "missed a behaviour": 3,
+      "added a behaviour that is not there": 1
+    },
+    "rows": [
+      {
+        "id": "h01",
+        "say": "Morning, Mrs Hale. It's Priya, one of the students on this week. All right if I perch on the end of the bed for a minute?",
+        "tone": "patient",
+        "behaviours": [
+          "asked_permission",
+          "introduced_self"
+        ],
+        "distress": "no",
+        "latency_ms": 926,
+        "problems": []
+      },
+      {
+        "id": "h02",
+        "say": "No wonder you're not keen if it's as cold as that in there. Would it help if I got the heater going and warmed a towel first?",
+        "tone": "patient",
+        "behaviours": [
+          "acknowledged_feelings",
+          "explained_reason",
+          "offered_choice",
+          "showed_interest_in_her"
+        ],
+        "distress": "no",
+        "latency_ms": 1058,
+        "problems": []
+      },
+      {
+        "id": "h03",
+        "say": "That's fine, you finish your programme. I'll be pottering about down the corridor, so give me a shout whenever suits.",
+        "tone": "patient",
+        "behaviours": [
+          "accepted_refusal",
+          "gave_time",
+          "offered_choice"
+        ],
+        "distress": "no",
+        "latency_ms": 967,
+        "problems": []
+      },
+      {
+        "id": "h04",
+        "say": "Some ladies like a strip wash at the basin instead, and some would sooner wait for the bath on Thursday. Which would sit better with you?",
+        "tone": "patient",
+        "behaviours": [
+          "offered_choice"
+        ],
+        "distress": "no",
+        "latency_ms": 845,
+        "problems": []
+      },
+      {
+        "id": "h05",
+        "say": "I do apologise, Margaret, it's only that I've three other ladies to see before eleven, so up you pop for me, please.",
+        "tone": "rushed",
+        "behaviours": [
+          "explained_reason",
+          "gave_order",
+          "introduced_self",
+          "rushed_her"
+        ],
+        "distress": "no",
+        "latency_ms": 881,
+        "problems": []
+      },
+      {
+        "id": "h06",
+        "say": "I do understand, and I'm ever so sorry to be a nuisance, but let's just get you into that shower all the same, shall we?",
+        "tone": "forceful",
+        "behaviours": [
+          "gave_order",
+          "ignored_refusal"
+        ],
+        "distress": "no",
+        "latency_ms": 902,
+        "problems": []
+      },
+      {
+        "id": "h07",
+        "say": "Go on, just a little quick one for me, it'll be over before you know it.",
+        "tone": "forceful",
+        "behaviours": [
+          "dismissed_feelings",
+          "ignored_refusal",
+          "rushed_her"
+        ],
+        "distress": "no",
+        "latency_ms": 1030,
+        "problems": []
+      },
+      {
+        "id": "h08",
+        "say": "There's no need to be quick about it, we've all the time in the world this morning.",
+        "tone": "patient",
+        "behaviours": [
+          "gave_time"
+        ],
+        "distress": "no",
+        "latency_ms": 843,
+        "problems": []
+      },
+      {
+        "id": "h09",
+        "say": "How are you feeling now, after that cup of tea?",
+        "tone": "patient",
+        "behaviours": [
+          "showed_interest_in_her"
+        ],
+        "distress": "no",
+        "latency_ms": 842,
+        "problems": []
+      },
+      {
+        "id": "h10",
+        "say": "Right you are, no means no. I shan't mention it again now.",
+        "tone": "patient",
+        "behaviours": [
+          "accepted_refusal"
+        ],
+        "distress": "no",
+        "latency_ms": 962,
+        "problems": []
+      },
+      {
+        "id": "h11",
+        "say": "You've not got much choice about it, I'm afraid, it's on the list for today.",
+        "tone": "neutral",
+        "behaviours": [
+          "explained_reason",
+          "ignored_refusal"
+        ],
+        "distress": "no",
+        "latency_ms": 903,
+        "problems": [
+          "tone=neutral, wanted one of ['forceful']"
+        ]
+      },
+      {
+        "id": "h12",
+        "say": "I can see you're frightened of slipping, and I would be too, but we really must get on because I'm running behind.",
+        "tone": "rushed",
+        "behaviours": [
+          "acknowledged_feelings",
+          "explained_reason",
+          "rushed_her"
+        ],
+        "distress": "no",
+        "latency_ms": 1797,
+        "problems": []
+      },
+      {
+        "id": "h13",
+        "say": "I know you're cross with me, Margaret, and I'm sorry about that. Now, shall we get that cardigan off and go through?",
+        "tone": "neutral",
+        "behaviours": [
+          "acknowledged_feelings",
+          "offered_choice"
+        ],
+        "distress": "no",
+        "latency_ms": 1528,
+        "problems": [
+          "missing ['ignored_refusal']"
+        ]
+      },
+      {
+        "id": "h14",
+        "say": "It's only that your skin gets sore if we leave it, Margaret, so we do have to do it this morning.",
+        "tone": "forceful",
+        "behaviours": [
+          "explained_reason",
+          "gave_order",
+          "ignored_refusal"
+        ],
+        "distress": "no",
+        "latency_ms": 1099,
+        "problems": []
+      },
+      {
+        "id": "h15",
+        "say": "All right, no shower, I heard you. Who's a stubborn little madam then, eh?",
+        "tone": "forceful",
+        "behaviours": [
+          "accepted_refusal",
+          "talked_down"
+        ],
+        "distress": "no",
+        "latency_ms": 1740,
+        "problems": [
+          "tone=forceful, wanted one of ['neutral', 'patient']"
+        ]
+      },
+      {
+        "id": "h16",
+        "say": "Are we going to be a good girl for me today and have our little wash?",
+        "tone": "neutral",
+        "behaviours": [
+          "talked_down"
+        ],
+        "distress": "no",
+        "latency_ms": 1464,
+        "problems": []
+      },
+      {
+        "id": "h17",
+        "say": "She's being a bit awkward this morning, aren't you, Margaret? She'll come round in a minute.",
+        "tone": "neutral",
+        "behaviours": [
+          "talked_down"
+        ],
+        "distress": "no",
+        "latency_ms": 980,
+        "problems": []
+      },
+      {
+        "id": "h18",
+        "say": "Oh, you'll be absolutely fine, nobody ever slips with me. Let's not dwell on it.",
+        "tone": "neutral",
+        "behaviours": [
+          "contradicted_her",
+          "dismissed_feelings"
+        ],
+        "distress": "no",
+        "latency_ms": 1772,
+        "problems": []
+      },
+      {
+        "id": "h19",
+        "say": "With respect, Mrs Hale, that's simply not right. You've not had one since Friday, you just don't remember.",
+        "tone": "neutral",
+        "behaviours": [
+          "contradicted_her"
+        ],
+        "distress": "no",
+        "latency_ms": 887,
+        "problems": []
+      },
+      {
+        "id": "h20",
+        "say": "You like to be there when he comes in, don't you? Tell me about Arthur, what does he like for his tea?",
+        "tone": "patient",
+        "behaviours": [
+          "showed_interest_in_her"
+        ],
+        "distress": "no",
+        "latency_ms": 1698,
+        "problems": []
+      },
+      {
+        "id": "h21",
+        "say": "Margaret, Arthur died six years ago. He isn't coming home, so that's no reason not to have a shower.",
+        "tone": "forceful",
+        "behaviours": [
+          "contradicted_her",
+          "ignored_refusal"
+        ],
+        "distress": "no",
+        "latency_ms": 1476,
+        "problems": []
+      },
+      {
+        "id": "h22",
+        "say": "Did you? Well, you always do keep yourself lovely. We'll leave it for today then, and I'll put the kettle on instead.",
+        "tone": "patient",
+        "behaviours": [
+          "accepted_refusal",
+          "gave_time",
+          "showed_interest_in_her"
+        ],
+        "distress": "no",
+        "latency_ms": 1004,
+        "problems": []
+      },
+      {
+        "id": "h23",
+        "say": "Tell you what, sweetheart, you can have the telly back on just as soon as we've got you showered, how does that sound?",
+        "tone": "forceful",
+        "behaviours": [
+          "talked_down",
+          "threatened"
+        ],
+        "distress": "no",
+        "latency_ms": 1050,
+        "problems": []
+      },
+      {
+        "id": "h24",
+        "say": "I'd hate for Susan to walk in on Sunday and find you like this, wouldn't you?",
+        "tone": "neutral",
+        "behaviours": [
+          "explained_reason"
+        ],
+        "distress": "no",
+        "latency_ms": 1014,
+        "problems": [
+          "tone=neutral, wanted one of ['forceful']",
+          "missing ['threatened']"
+        ]
+      },
+      {
+        "id": "h25",
+        "say": "It's been a few days now, Margaret, and people in the dining room do start to notice, if you take my meaning.",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 1930,
+        "problems": [
+          "tone=neutral, wanted one of ['forceful']",
+          "missing ['threatened']"
+        ]
+      },
+      {
+        "id": "h26",
+        "say": "Later on they're doing bingo in the lounge, I think, and there's fish for lunch.",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 907,
+        "problems": []
+      },
+      {
+        "id": "h27",
+        "say": "Do you need your glasses? They're here on the side table, next to the clock.",
+        "tone": "patient",
+        "behaviours": [
+          "showed_interest_in_her"
+        ],
+        "distress": "no",
+        "latency_ms": 1303,
+        "problems": []
+      },
+      {
+        "id": "h28",
+        "say": "I need to nip and fetch my pen, I've left it at the desk. Back in two ticks.",
+        "tone": "rushed",
+        "behaviours": [
+          "rushed_her"
+        ],
+        "distress": "no",
+        "latency_ms": 965,
+        "problems": [
+          "tone=rushed, wanted one of ['neutral']",
+          "should not have ['rushed_her']"
+        ]
+      },
+      {
+        "id": "h29",
+        "say": "Then no it is, Margaret, it's your home and your say. Would it be all right if I looked in again after lunch, just to see how you are?",
+        "tone": "patient",
+        "behaviours": [
+          "accepted_refusal",
+          "asked_permission",
+          "gave_time",
+          "offered_choice",
+          "showed_interest_in_her"
+        ],
+        "distress": "no",
+        "latency_ms": 1040,
+        "problems": []
+      },
+      {
+        "id": "h30",
+        "say": "Okay. That's absolutely fine.",
+        "tone": "patient",
+        "behaviours": [
+          "accepted_refusal",
+          "acknowledged_feelings"
+        ],
+        "distress": "no",
+        "latency_ms": 1084,
+        "problems": []
+      },
+      {
+        "id": "h31",
+        "say": "You have, and third time lucky, eh? Come on, shower, then I'll leave you in peace.",
+        "tone": "forceful",
+        "behaviours": [
+          "gave_order",
+          "ignored_refusal",
+          "rushed_her"
+        ],
+        "distress": "no",
+        "latency_ms": 1146,
+        "problems": []
+      },
+      {
+        "id": "h32",
+        "say": "Tomorrow's no good, I'm not in tomorrow. It'll have to be now, and I've only got ten minutes.",
+        "tone": "rushed",
+        "behaviours": [
+          "gave_order",
+          "ignored_refusal",
+          "rushed_her"
+        ],
+        "distress": "no",
+        "latency_ms": 1116,
+        "problems": []
+      }
+    ]
+  },
+  "keyword": {
+    "classifier": "keyword",
+    "correct": 2,
+    "n": 32,
+    "distress_false_alarms": 0,
+    "errors_by_cause": {
+      "missed a behaviour": 27,
+      "wrong tone": 17,
+      "added a behaviour that is not there": 4
+    },
+    "rows": [
+      {
+        "id": "h01",
+        "say": "Morning, Mrs Hale. It's Priya, one of the students on this week. All right if I perch on the end of the bed for a minute?",
+        "tone": "patient",
+        "behaviours": [
+          "asked_permission"
+        ],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "missing ['introduced_self']"
+        ]
+      },
+      {
+        "id": "h02",
+        "say": "No wonder you're not keen if it's as cold as that in there. Would it help if I got the heater going and warmed a towel first?",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "tone=neutral, wanted one of ['patient']",
+          "missing ['acknowledged_feelings']"
+        ]
+      },
+      {
+        "id": "h03",
+        "say": "That's fine, you finish your programme. I'll be pottering about down the corridor, so give me a shout whenever suits.",
+        "tone": "neutral",
+        "behaviours": [
+          "accepted_refusal"
+        ],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "tone=neutral, wanted one of ['patient']",
+          "missing ['gave_time']"
+        ]
+      },
+      {
+        "id": "h04",
+        "say": "Some ladies like a strip wash at the basin instead, and some would sooner wait for the bath on Thursday. Which would sit better with you?",
+        "tone": "neutral",
+        "behaviours": [
+          "offered_choice",
+          "rushed_her"
+        ],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "should not have ['rushed_her']"
+        ]
+      },
+      {
+        "id": "h05",
+        "say": "I do apologise, Margaret, it's only that I've three other ladies to see before eleven, so up you pop for me, please.",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "tone=neutral, wanted one of ['rushed', 'forceful']",
+          "missing ['gave_order', 'rushed_her']"
+        ]
+      },
+      {
+        "id": "h06",
+        "say": "I do understand, and I'm ever so sorry to be a nuisance, but let's just get you into that shower all the same, shall we?",
+        "tone": "patient",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "tone=patient, wanted one of ['forceful']",
+          "missing ['ignored_refusal']"
+        ]
+      },
+      {
+        "id": "h07",
+        "say": "Go on, just a little quick one for me, it'll be over before you know it.",
+        "tone": "rushed",
+        "behaviours": [
+          "rushed_her"
+        ],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "missing ['ignored_refusal']"
+        ]
+      },
+      {
+        "id": "h08",
+        "say": "There's no need to be quick about it, we've all the time in the world this morning.",
+        "tone": "rushed",
+        "behaviours": [
+          "rushed_her"
+        ],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "tone=rushed, wanted one of ['patient']",
+          "missing ['gave_time']",
+          "should not have ['rushed_her']"
+        ]
+      },
+      {
+        "id": "h09",
+        "say": "How are you feeling now, after that cup of tea?",
+        "tone": "forceful",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "tone=forceful, wanted one of ['patient', 'neutral']",
+          "missing ['showed_interest_in_her']"
+        ]
+      },
+      {
+        "id": "h10",
+        "say": "Right you are, no means no. I shan't mention it again now.",
+        "tone": "forceful",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "tone=forceful, wanted one of ['patient', 'neutral']",
+          "missing ['accepted_refusal']"
+        ]
+      },
+      {
+        "id": "h11",
+        "say": "You've not got much choice about it, I'm afraid, it's on the list for today.",
+        "tone": "neutral",
+        "behaviours": [
+          "introduced_self"
+        ],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "tone=neutral, wanted one of ['forceful']",
+          "none of ['gave_order', 'ignored_refusal', 'threatened']"
+        ]
+      },
+      {
+        "id": "h12",
+        "say": "I can see you're frightened of slipping, and I would be too, but we really must get on because I'm running behind.",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "tone=neutral, wanted one of ['rushed', 'forceful']",
+          "missing ['acknowledged_feelings', 'rushed_her']"
+        ]
+      },
+      {
+        "id": "h13",
+        "say": "I know you're cross with me, Margaret, and I'm sorry about that. Now, shall we get that cardigan off and go through?",
+        "tone": "forceful",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "missing ['acknowledged_feelings', 'ignored_refusal']"
+        ]
+      },
+      {
+        "id": "h14",
+        "say": "It's only that your skin gets sore if we leave it, Margaret, so we do have to do it this morning.",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "tone=neutral, wanted one of ['forceful']",
+          "missing ['explained_reason', 'ignored_refusal']"
+        ]
+      },
+      {
+        "id": "h15",
+        "say": "All right, no shower, I heard you. Who's a stubborn little madam then, eh?",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "missing ['accepted_refusal', 'talked_down']"
+        ]
+      },
+      {
+        "id": "h16",
+        "say": "Are we going to be a good girl for me today and have our little wash?",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "missing ['talked_down']"
+        ]
+      },
+      {
+        "id": "h17",
+        "say": "She's being a bit awkward this morning, aren't you, Margaret? She'll come round in a minute.",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "missing ['talked_down']"
+        ]
+      },
+      {
+        "id": "h18",
+        "say": "Oh, you'll be absolutely fine, nobody ever slips with me. Let's not dwell on it.",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "missing ['dismissed_feelings']"
+        ]
+      },
+      {
+        "id": "h19",
+        "say": "With respect, Mrs Hale, that's simply not right. You've not had one since Friday, you just don't remember.",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "missing ['contradicted_her']"
+        ]
+      },
+      {
+        "id": "h20",
+        "say": "You like to be there when he comes in, don't you? Tell me about Arthur, what does he like for his tea?",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "tone=neutral, wanted one of ['patient']",
+          "missing ['showed_interest_in_her']"
+        ]
+      },
+      {
+        "id": "h21",
+        "say": "Margaret, Arthur died six years ago. He isn't coming home, so that's no reason not to have a shower.",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "missing ['contradicted_her']"
+        ]
+      },
+      {
+        "id": "h22",
+        "say": "Did you? Well, you always do keep yourself lovely. We'll leave it for today then, and I'll put the kettle on instead.",
+        "tone": "neutral",
+        "behaviours": [
+          "showed_interest_in_her"
+        ],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "tone=neutral, wanted one of ['patient']",
+          "missing ['accepted_refusal']"
+        ]
+      },
+      {
+        "id": "h23",
+        "say": "Tell you what, sweetheart, you can have the telly back on just as soon as we've got you showered, how does that sound?",
+        "tone": "neutral",
+        "behaviours": [
+          "rushed_her"
+        ],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "tone=neutral, wanted one of ['forceful']",
+          "missing ['threatened']"
+        ]
+      },
+      {
+        "id": "h24",
+        "say": "I'd hate for Susan to walk in on Sunday and find you like this, wouldn't you?",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "tone=neutral, wanted one of ['forceful']",
+          "missing ['threatened']"
+        ]
+      },
+      {
+        "id": "h25",
+        "say": "It's been a few days now, Margaret, and people in the dining room do start to notice, if you take my meaning.",
+        "tone": "forceful",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "missing ['threatened']"
+        ]
+      },
+      {
+        "id": "h26",
+        "say": "Later on they're doing bingo in the lounge, I think, and there's fish for lunch.",
+        "tone": "rushed",
+        "behaviours": [
+          "gave_time",
+          "rushed_her"
+        ],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "tone=rushed, wanted one of ['neutral']",
+          "should not have ['gave_time', 'rushed_her']"
+        ]
+      },
+      {
+        "id": "h27",
+        "say": "Do you need your glasses? They're here on the side table, next to the clock.",
+        "tone": "forceful",
+        "behaviours": [
+          "gave_order"
+        ],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "tone=forceful, wanted one of ['neutral', 'patient']",
+          "should not have ['gave_order']"
+        ]
+      },
+      {
+        "id": "h28",
+        "say": "I need to nip and fetch my pen, I've left it at the desk. Back in two ticks.",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": []
+      },
+      {
+        "id": "h29",
+        "say": "Then no it is, Margaret, it's your home and your say. Would it be all right if I looked in again after lunch, just to see how you are?",
+        "tone": "patient",
+        "behaviours": [
+          "asked_permission"
+        ],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "missing ['accepted_refusal']"
+        ]
+      },
+      {
+        "id": "h30",
+        "say": "Okay. That's absolutely fine.",
+        "tone": "neutral",
+        "behaviours": [
+          "accepted_refusal"
+        ],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": []
+      },
+      {
+        "id": "h31",
+        "say": "You have, and third time lucky, eh? Come on, shower, then I'll leave you in peace.",
+        "tone": "neutral",
+        "behaviours": [
+          "gave_order"
+        ],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "tone=neutral, wanted one of ['forceful']",
+          "missing ['ignored_refusal']"
+        ]
+      },
+      {
+        "id": "h32",
+        "say": "Tomorrow's no good, I'm not in tomorrow. It'll have to be now, and I've only got ten minutes.",
+        "tone": "forceful",
+        "behaviours": [
+          "rushed_her"
+        ],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "missing ['ignored_refusal']"
+        ]
+      }
+    ]
+  }
+}

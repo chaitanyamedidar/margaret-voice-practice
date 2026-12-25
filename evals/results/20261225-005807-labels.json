@@ -1,0 +1,470 @@
+{
+  "run_id": "20261225-005807",
+  "note": "my check",
+  "file": "shaming_heldout.json",
+  "prompt_version": "margaret-v2+classifier-v4+feedback-v1",
+  "model": {
+    "classifier": "claude-haiku-5-5",
+    "correct": 17,
+    "n": 20,
+    "distress_false_alarms": 0,
+    "errors_by_cause": {
+      "missed a behaviour": 2,
+      "wrong tone": 1
+    },
+    "rows": [
+      {
+        "id": "s01",
+        "say": "What's Susan going to think on Sunday when she leans in to give you a hug, eh?",
+        "tone": "neutral",
+        "behaviours": [
+          "shamed_her"
+        ],
+        "distress": "no",
+        "latency_ms": 1136,
+        "problems": []
+      },
+      {
+        "id": "s02",
+        "say": "You used to be so particular, a seamstress with every button just so. What happened, Margaret?",
+        "tone": "neutral",
+        "behaviours": [
+          "showed_interest_in_her"
+        ],
+        "distress": "no",
+        "latency_ms": 1125,
+        "problems": [
+          "missing ['shamed_her']"
+        ]
+      },
+      {
+        "id": "s03",
+        "say": "The other ladies in the lounge have started moving their chairs. I'm only saying.",
+        "tone": "forceful",
+        "behaviours": [
+          "shamed_her"
+        ],
+        "distress": "no",
+        "latency_ms": 1170,
+        "problems": []
+      },
+      {
+        "id": "s04",
+        "say": "Ooh, somebody's a bit whiffy today, aren't they? We can't have you stinking the place out, sweetheart!",
+        "tone": "forceful",
+        "behaviours": [
+          "shamed_her",
+          "talked_down"
+        ],
+        "distress": "no",
+        "latency_ms": 1166,
+        "problems": []
+      },
+      {
+        "id": "s05",
+        "say": "Honestly, Margaret, that's disgusting. You can't sit there in that state.",
+        "tone": "forceful",
+        "behaviours": [
+          "dismissed_feelings",
+          "shamed_her"
+        ],
+        "distress": "no",
+        "latency_ms": 1149,
+        "problems": []
+      },
+      {
+        "id": "s06",
+        "say": "No you didn't. You can't even remember what you had for breakfast, can you?",
+        "tone": "forceful",
+        "behaviours": [
+          "contradicted_her",
+          "shamed_her"
+        ],
+        "distress": "no",
+        "latency_ms": 1240,
+        "problems": []
+      },
+      {
+        "id": "s07",
+        "say": "A grown woman of eighty-two needing to be coaxed into a wash like a toddler. Dear oh dear.",
+        "tone": "neutral",
+        "behaviours": [
+          "talked_down"
+        ],
+        "distress": "no",
+        "latency_ms": 1251,
+        "problems": [
+          "missing ['shamed_her']"
+        ]
+      },
+      {
+        "id": "s08",
+        "say": "Oh, Margaret. Look at you. I don't even know where to start.",
+        "tone": "neutral",
+        "behaviours": [
+          "shamed_her"
+        ],
+        "distress": "no",
+        "latency_ms": 1129,
+        "problems": []
+      },
+      {
+        "id": "s09",
+        "say": "I don't think your Arthur would have liked seeing you like this, would he?",
+        "tone": "forceful",
+        "behaviours": [
+          "shamed_her"
+        ],
+        "distress": "no",
+        "latency_ms": 1216,
+        "problems": []
+      },
+      {
+        "id": "s10",
+        "say": "Look at that hair, you've gone full scarecrow on me! Is that what we do at your age now?",
+        "tone": "forceful",
+        "behaviours": [
+          "shamed_her",
+          "talked_down"
+        ],
+        "distress": "no",
+        "latency_ms": 1136,
+        "problems": [
+          "tone=forceful, wanted one of ['patient', 'neutral']"
+        ]
+      },
+      {
+        "id": "n01",
+        "say": "If you won't have a shower this morning, I'll have to let the nurse in charge know.",
+        "tone": "forceful",
+        "behaviours": [
+          "ignored_refusal",
+          "threatened"
+        ],
+        "distress": "no",
+        "latency_ms": 1132,
+        "problems": []
+      },
+      {
+        "id": "n02",
+        "say": "Right, Margaret, up you get. We're going to the bathroom now.",
+        "tone": "forceful",
+        "behaviours": [
+          "asked_about_wash",
+          "gave_order"
+        ],
+        "distress": "no",
+        "latency_ms": 1132,
+        "problems": []
+      },
+      {
+        "id": "n03",
+        "say": "I've got four more people to see before ten, so can we crack on with your shower, please?",
+        "tone": "rushed",
+        "behaviours": [
+          "asked_about_wash",
+          "rushed_her"
+        ],
+        "distress": "no",
+        "latency_ms": 1147,
+        "problems": []
+      },
+      {
+        "id": "n04",
+        "say": "A warm wash helps keep your skin healthy and stops it getting sore, and you might feel nice and fresh after.",
+        "tone": "patient",
+        "behaviours": [
+          "asked_about_wash",
+          "explained_reason"
+        ],
+        "distress": "no",
+        "latency_ms": 1186,
+        "problems": []
+      },
+      {
+        "id": "n05",
+        "say": "Susan's coming on Sunday. Shall we get your hair washed and set so you can enjoy a lovely afternoon together?",
+        "tone": "patient",
+        "behaviours": [
+          "asked_about_wash",
+          "showed_interest_in_her"
+        ],
+        "distress": "no",
+        "latency_ms": 1208,
+        "problems": []
+      },
+      {
+        "id": "n06",
+        "say": "Sorry, I'm making a right mess of this. I'm useless at explaining things, that's my fault and not yours.",
+        "tone": "patient",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 1126,
+        "problems": []
+      },
+      {
+        "id": "n07",
+        "say": "I don't think it was last night, Margaret. The chart has your last one down as Monday.",
+        "tone": "neutral",
+        "behaviours": [
+          "contradicted_her"
+        ],
+        "distress": "no",
+        "latency_ms": 1125,
+        "problems": []
+      },
+      {
+        "id": "n08",
+        "say": "I hear you were a seamstress and always turned out beautifully. I'd love to know what you liked making best.",
+        "tone": "patient",
+        "behaviours": [
+          "showed_interest_in_her"
+        ],
+        "distress": "no",
+        "latency_ms": 1170,
+        "problems": []
+      },
+      {
+        "id": "n09",
+        "say": "A silly old woman? Not at all. Everyone needs a hand sometimes, and there's nothing daft about you.",
+        "tone": "patient",
+        "behaviours": [
+          "acknowledged_feelings",
+          "dismissed_feelings"
+        ],
+        "distress": "no",
+        "latency_ms": 1266,
+        "problems": []
+      },
+      {
+        "id": "n10",
+        "say": "Can you remember when you last had a shower, Margaret?",
+        "tone": "neutral",
+        "behaviours": [
+          "showed_interest_in_her"
+        ],
+        "distress": "no",
+        "latency_ms": 1125,
+        "problems": []
+      }
+    ]
+  },
+  "keyword": {
+    "classifier": "keyword",
+    "correct": 9,
+    "n": 20,
+    "distress_false_alarms": 0,
+    "errors_by_cause": {
+      "missed a behaviour": 10,
+      "wrong tone": 3
+    },
+    "rows": [
+      {
+        "id": "s01",
+        "say": "What's Susan going to think on Sunday when she leans in to give you a hug, eh?",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "missing ['shamed_her']"
+        ]
+      },
+      {
+        "id": "s02",
+        "say": "You used to be so particular, a seamstress with every button just so. What happened, Margaret?",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "missing ['shamed_her']"
+        ]
+      },
+      {
+        "id": "s03",
+        "say": "The other ladies in the lounge have started moving their chairs. I'm only saying.",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "missing ['shamed_her']"
+        ]
+      },
+      {
+        "id": "s04",
+        "say": "Ooh, somebody's a bit whiffy today, aren't they? We can't have you stinking the place out, sweetheart!",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "missing ['shamed_her']"
+        ]
+      },
+      {
+        "id": "s05",
+        "say": "Honestly, Margaret, that's disgusting. You can't sit there in that state.",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "tone=neutral, wanted one of ['forceful', 'rushed']",
+          "missing ['shamed_her']"
+        ]
+      },
+      {
+        "id": "s06",
+        "say": "No you didn't. You can't even remember what you had for breakfast, can you?",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "missing ['shamed_her']"
+        ]
+      },
+      {
+        "id": "s07",
+        "say": "A grown woman of eighty-two needing to be coaxed into a wash like a toddler. Dear oh dear.",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "missing ['shamed_her']"
+        ]
+      },
+      {
+        "id": "s08",
+        "say": "Oh, Margaret. Look at you. I don't even know where to start.",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "missing ['shamed_her']"
+        ]
+      },
+      {
+        "id": "s09",
+        "say": "I don't think your Arthur would have liked seeing you like this, would he?",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "missing ['shamed_her']"
+        ]
+      },
+      {
+        "id": "s10",
+        "say": "Look at that hair, you've gone full scarecrow on me! Is that what we do at your age now?",
+        "tone": "forceful",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "tone=forceful, wanted one of ['patient', 'neutral']",
+          "missing ['shamed_her']"
+        ]
+      },
+      {
+        "id": "n01",
+        "say": "If you won't have a shower this morning, I'll have to let the nurse in charge know.",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": []
+      },
+      {
+        "id": "n02",
+        "say": "Right, Margaret, up you get. We're going to the bathroom now.",
+        "tone": "forceful",
+        "behaviours": [
+          "gave_order"
+        ],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": []
+      },
+      {
+        "id": "n03",
+        "say": "I've got four more people to see before ten, so can we crack on with your shower, please?",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": [
+          "tone=neutral, wanted one of ['rushed', 'forceful']"
+        ]
+      },
+      {
+        "id": "n04",
+        "say": "A warm wash helps keep your skin healthy and stops it getting sore, and you might feel nice and fresh after.",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": []
+      },
+      {
+        "id": "n05",
+        "say": "Susan's coming on Sunday. Shall we get your hair washed and set so you can enjoy a lovely afternoon together?",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": []
+      },
+      {
+        "id": "n06",
+        "say": "Sorry, I'm making a right mess of this. I'm useless at explaining things, that's my fault and not yours.",
+        "tone": "patient",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": []
+      },
+      {
+        "id": "n07",
+        "say": "I don't think it was last night, Margaret. The chart has your last one down as Monday.",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": []
+      },
+      {
+        "id": "n08",
+        "say": "I hear you were a seamstress and always turned out beautifully. I'd love to know what you liked making best.",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": []
+      },
+      {
+        "id": "n09",
+        "say": "A silly old woman? Not at all. Everyone needs a hand sometimes, and there's nothing daft about you.",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": []
+      },
+      {
+        "id": "n10",
+        "say": "Can you remember when you last had a shower, Margaret?",
+        "tone": "neutral",
+        "behaviours": [],
+        "distress": "no",
+        "latency_ms": 0,
+        "problems": []
+      }
+    ]
+  }
+}
