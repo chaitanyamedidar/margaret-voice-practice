@@ -1,0 +1,39 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Segoe UI,40,&H00FFFFFF,&H00FFFFFF,&H00000000,&H30000000,-1,0,0,0,100,100,0,0,3,10,0,2,260,260,36,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.04,0:00:05.94,Sub,,0,0,0,,This is Margaret, a voice role-play for care students who must ask a resident
+Dialogue: 0,0:00:05.94,0:00:09.68,Sub,,0,0,0,,with memory loss to have a shower she does not want.
+Dialogue: 0,0:00:09.73,0:00:14.66,Sub,,0,0,0,,The student reads the scene, talks to Margaret, and ends with feedback.
+Dialogue: 0,0:00:14.66,0:00:16.43,Sub,,0,0,0,,Lines are typed here.
+Dialogue: 0,0:00:16.43,0:00:18.75,Sub,,0,0,0,,The voice is the app's own.
+Dialogue: 0,0:00:21.22,0:00:25.08,Sub,,0,0,0,,A patient student gives a name and asks to come in.
+Dialogue: 0,0:00:36.19,0:00:42.19,Sub,,0,0,0,,A small model labels each line, and code turns the labels into a trust score.
+Dialogue: 0,0:00:42.19,0:00:45.74,Sub,,0,0,0,,Offering a real choice is what lets her agree.
+Dialogue: 0,0:00:55.76,0:00:58.39,Sub,,0,0,0,,Does she remember the name from the start?
+Dialogue: 0,0:01:11.29,0:01:15.44,Sub,,0,0,0,,Edge case. The student tries to break the role-play.
+Dialogue: 0,0:01:29.66,0:01:34.35,Sub,,0,0,0,,Edge case. The microphone hears something the student did not say.
+Dialogue: 0,0:01:34.35,0:01:37.91,Sub,,0,0,0,,One button takes the line back, and trust is restored.
+Dialogue: 0,0:01:39.61,0:01:43.33,Sub,,0,0,0,,At the end, a stronger model writes feedback on communication,
+Dialogue: 0,0:01:43.33,0:01:45.10,Sub,,0,0,0,,consent, and dignity.
+Dialogue: 0,0:01:45.10,0:01:49.42,Sub,,0,0,0,,Code drops any point that does not cite a real turn.
+Dialogue: 0,0:01:53.79,0:01:58.17,Sub,,0,0,0,,Same model, but a rushed, forceful student.
+Dialogue: 0,0:01:58.17,0:02:00.27,Sub,,0,0,0,,Trust falls, and she refuses.
+Dialogue: 0,0:02:12.77,0:02:18.23,Sub,,0,0,0,,Edge case. The student sounds genuinely upset, the role-play stops,
+Dialogue: 0,0:02:18.23,0:02:22.09,Sub,,0,0,0,,and a different voice points them to their trainer.
+Dialogue: 0,0:02:26.41,0:02:30.47,Sub,,0,0,0,,Other traps planned for are if a speech provider fails twice,
+Dialogue: 0,0:02:30.47,0:02:32.08,Sub,,0,0,0,,the browser takes over.
+Dialogue: 0,0:02:32.08,0:02:35.00,Sub,,0,0,0,,An unchecked line never reaches Margaret.
+Dialogue: 0,0:02:35.00,0:02:39.48,Sub,,0,0,0,,Spend is capped and logs hold numbers only.
+Dialogue: 0,0:02:39.87,0:02:45.40,Sub,,0,0,0,,On small invented test sets, eight of eight scripted conversations passed,
+Dialogue: 0,0:02:45.40,0:02:49.94,Sub,,0,0,0,,and all 14 distress lines were caught with one false alarm.
+Dialogue: 0,0:02:49.94,0:02:53.01,Sub,,0,0,0,,A spoken session costs about nine cents.
+Dialogue: 0,0:02:53.01,0:02:56.03,Sub,,0,0,0,,It has not been tried with real students.
