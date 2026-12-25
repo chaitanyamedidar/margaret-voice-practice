@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice conversation: Margaret</title>
+<style>
+  :root {
+    --ink: #22302f; --muted: #5f6f6c; --line: #e2ddd3; --page: #f6f2ea; --card: #fffdf9;
+    --accent: #1f6f6b; --accent-dark: #17524f; --accent-soft: #e4f0ee; --accent-ink: #ffffff;
+    --margaret: #ffffff; --student: #1f6f6b;
+    --support: #fff6dd; --support-line: #d9a514; --warn: #a23b2a; --good: #1f6f4a;
+    --shadow: 0 1px 2px rgba(34, 48, 47, 0.06), 0 6px 20px rgba(34, 48, 47, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.55 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: var(--ink); background: var(--page); }
+  main { max-width: 720px; margin: 0 auto; padding: 28px 16px 40px; }
+  header.top { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+  .portrait { flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: var(--accent-ink);
+    display: grid; place-items: center; font: 600 1.6rem Georgia, "Times New Roman", serif; box-shadow: var(--shadow); }
+  h1 { font: 600 1.6rem/1.2 Georgia, "Times New Roman", serif; margin: 0; letter-spacing: -0.01em; }
+  h2 { font-size: 0.82rem; margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-dark); }
+  p { margin: 0 0 10px; }
+  .muted { color: var(--muted); font-size: 0.92rem; }
+  .quiet-line { margin: 10px 4px 0; font-size: 0.86rem; overflow-wrap: anywhere; }
+  header.top .muted { margin: 2px 0 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin-top: 16px; box-shadow: var(--shadow); }
+  .card > :last-child { margin-bottom: 0; }
+  .scene { background: var(--accent-soft); border-color: #c9e0dc; box-shadow: none; }
+  #consent p { font-size: 0.95rem; }
+  #consent .choice { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; padding: 12px 14px; margin: 14px 0;
+    background: var(--page); border-radius: 12px; }
+  #consent .choice label { font-weight: 600; }
+  .hint { flex-basis: 100%; color: var(--muted); font-size: 0.86rem; }
+  select { font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+  section[aria-label="Conversation"] { background: transparent; border: 0; box-shadow: none; padding: 4px 0; }
+  #transcript { display: flex; flex-direction: column; gap: 12px; min-height: 90px; }
+  #transcript:empty::before { content: "Your conversation with Margaret will appear here."; color: var(--muted);
+    text-align: center; padding: 28px 12px; border: 1px dashed var(--line); border-radius: 16px; }
+  .bubble { max-width: 82%; padding: 11px 16px; border-radius: 18px; overflow-wrap: anywhere; box-shadow: var(--shadow); }
+  .bubble .who { display: block; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+  .bubble.student { align-self: flex-end; background: var(--student); color: #fff; border-bottom-right-radius: 6px; }
+  .bubble.student .who { color: rgba(255, 255, 255, 0.82); }
+  .bubble.student .retract { display: block; margin: 8px 0 2px auto; padding: 3px 12px; font-size: 0.82rem;
+    background: transparent; color: #fff; border-color: rgba(255, 255, 255, 0.75); }
+  .bubble.student .retract:hover:not(:disabled) { border-color: #fff; background: rgba(255, 255, 255, 0.12); }
+  .bubble.margaret { align-self: flex-start; background: var(--margaret); border: 1px solid var(--line); border-bottom-left-radius: 6px;
+    font-family: Georgia, "Times New Roman", serif; font-size: 1.05rem; }
+  .bubble.margaret .who { font-family: "Segoe UI", system-ui, sans-serif; color: var(--accent-dark); }
+  .bubble.support { align-self: stretch; max-width: 100%; background: var(--support); border: 1px solid var(--support-line); }
+  .bubble.problem { align-self: stretch; max-width: 100%; background: #fdecea; border: 1px solid var(--warn); }
+  .bubble.flash { outline: 3px solid #f0b429; outline-offset: 2px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  button { font: inherit; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); padding: 10px 18px; cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, transform 0.05s; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+  button.primary:hover:not(:disabled) { background: var(--accent-dark); border-color: var(--accent-dark); }
+  button:focus-visible, input:focus-visible, select:focus-visible, h2:focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
+  #start { padding: 12px 22px; }
+  #talk-panel { position: sticky; bottom: 12px; z-index: 2; }
+  #mic { min-width: 200px; padding: 15px 22px; font-size: 1.05rem; box-shadow: 0 4px 14px rgba(31, 111, 107, 0.3); }
+  #mic.listening { background: var(--warn); border-color: var(--warn); box-shadow: 0 0 0 0 rgba(162, 59, 42, 0.5); animation: pulse 1.4s infinite; }
+  @keyframes pulse { 70% { box-shadow: 0 0 0 14px rgba(162, 59, 42, 0); } 100% { box-shadow: 0 0 0 0 rgba(162, 59, 42, 0); } }
+  @media (prefers-reduced-motion: reduce) { #mic.listening { animation: none; } button { transition: none; } }
+  #status { flex: 1 1 180px; color: var(--muted); font-size: 0.95rem; }
+  #end { color: var(--muted); }
+  #interim { min-height: 1.5em; color: var(--muted); font-style: italic; margin-top: 10px; text-align: right; }
+  form { display: flex; gap: 8px; margin-top: 14px; }
+  input[type=text] { flex: 1; font: inherit; padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; min-width: 0; background: #fff; }
+  label.inline { display: inline-flex; gap: 8px; align-items: center; font-size: 0.9rem; color: var(--muted); }
+  input[type=checkbox] { width: 17px; height: 17px; accent-color: var(--accent); }
+  .notice { background: var(--support); border: 1px solid var(--support-line); border-radius: 12px; padding: 10px 14px; margin-top: 14px; }
+  #support-panel { background: var(--support); border-color: var(--support-line); }
+  #support-panel h2 { color: #7a5a00; }
+  .section { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 14px; }
+  .point { margin: 8px 0; padding: 8px 12px; border-left: 4px solid var(--line); background: var(--page); border-radius: 0 10px 10px 0; }
+  .point.well { border-color: var(--good); }
+  .point.improve { border-color: var(--support-line); }
+  .point button { padding: 1px 10px; font-size: 0.8rem; margin-left: 6px; }
+  .tag { display: inline-block; font-size: 0.8rem; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; margin: 2px 4px 2px 0; background: #fff; }
+  .tag.pos { border-color: var(--good); color: var(--good); }
+  .tag.neg { border-color: var(--warn); color: var(--warn); }
+  #debug { font: 13px/1.4 ui-monospace, Consolas, monospace; color: var(--muted); white-space: pre-wrap; }
+  [hidden] { display: none !important; }
+  @media (max-width: 520px) { .bubble { max-width: 92%; } #mic { flex: 1 1 100%; } h1 { font-size: 1.35rem; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="portrait" aria-hidden="true">M</div>
+    <div>
+      <h1>Practice conversation: Margaret</h1>
+      <p class="muted">A training role-play. Margaret is fictional and is played by an AI. Nothing here is real resident data, and nothing you say is marked.</p>
+    </div>
+  </header>
+
+  <section class="card scene" aria-label="The scene">
+    <h2>The scene</h2>
+    <p>It is mid-morning at Rosewood House. Margaret is 82 and has mild memory loss. She is in the armchair in her room. You have come to help her have a shower, and she is not keen.</p>
+    <p class="muted">Speak to her as you would in person. Speak, or press the button, say one thing, and wait for her answer. Press <b>End and get feedback</b> whenever you are ready.</p>
+  </section>
+
+  <section id="consent" class="card" aria-label="Before you start">
+    <h2>Before you start</h2>
+    <p>If you use the microphone, your speech is turned into text by a speech service: the recording of each line is sent to it through this site and is not kept here. The microphone stays on during the practice so you can interrupt, but nothing is sent until you speak. If that service is unavailable your browser does it instead, and some browsers (Chrome among them) send the audio to their own service. The text of what you say is sent to an AI model provider to write Margaret's replies and your feedback, and the provider may keep it for a limited time under its own terms. Margaret's replies may be turned into speech by a voice provider; only her words are sent there, never your voice. This page does not save the conversation after you close it.</p>
+    <p>Please do not mention real residents, colleagues or other private details. You can type instead of speaking, and you can stop at any time. This is practice, not an assessment, and it is not a support service: if anything here upsets you, talk to your trainer.</p>
+    <p class="choice"><label for="accent">My English sounds most like</label>
+      <select id="accent">
+        <option value="en-GB">British</option>
+        <option value="en-IN">Indian</option>
+        <option value="en-US">American</option>
+        <option value="en-AU">Australian</option>
+        <option value="en-IE">Irish</option>
+        <option value="en-ZA">South African</option>
+        <option value="en-NG">Nigerian</option>
+        <option value="en-PH">Filipino</option>
+      </select>
+      <span class="hint">This only helps the microphone understand you. Margaret sounds the same.</span></p>
+    <button id="start" class="primary">I understand, start the practice</button>
+  </section>
+
+  <div id="browser-notice" class="notice" hidden></div>
+
+  <section class="card" aria-label="Conversation">
+    <div id="transcript" aria-live="polite"></div>
+    <div id="interim" aria-live="off"></div>
+  </section>
+
+  <section id="support-panel" class="card" hidden aria-label="Practice paused">
+    <h2 id="support-heading" tabindex="-1">The practice is paused</h2>
+    <p>Take as long as you need. Your trainer is the right person to talk to about how this felt.</p>
+    <div class="controls">
+      <button id="end-from-support" class="primary">End here</button>
+      <button id="resume">Carry on with the practice</button>
+    </div>
+  </section>
+
+  <section id="talk-panel" class="card" aria-label="Your turn">
+    <div class="controls">
+      <button id="mic" class="primary" disabled>Starting…</button>
+      <span id="status" role="status"></span>
+      <button id="end">End and get feedback</button>
+    </div>
+    <form id="typed">
+      <input id="typed-text" type="text" maxlength="1200" autocomplete="off"
+             placeholder="Or type what you would say" aria-label="Type what you would say">
+      <button type="submit" id="typed-send">Send</button>
+    </form>
+    <p style="margin-top:10px">
+      <label class="inline"><input type="checkbox" id="handsfree"> <span id="handsfree-label">Listen again automatically after Margaret answers</span></label>
+    </p>
+    <div id="hint" class="notice" hidden></div>
+  </section>
+
+  <section id="feedback" class="card" hidden aria-label="Feedback"></section>
+  <p id="session-cost" class="muted quiet-line" hidden></p>
+  <section id="debug-card" class="card" hidden aria-label="Debug"><div id="debug"></div></section>
+</main>
+
+<script>
+"use strict";
+const $ = (id) => document.getElementById(id);
+const DEBUG = new URLSearchParams(location.search).has("debug");
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const canSpeak = "speechSynthesis" in window;
+
+const app = { sessionId: null, status: "not_started", busy: false, speaking: 0, recogniser: null,
+              listening: false, heard: "", speechEndedAt: null, voices: [], speechGeneration: 0, lastTurn: 0,
+              // Whose voice Margaret has: "browser", or a provider the server speaks through.
+              voice: "browser", audio: null, audioChain: Promise.resolve(),
+              // Who turns the student's speech into text: "browser", or "deepgram" via the server.
+              listen: "browser",
+              // Lines spoken while a turn was still in flight; they are sent in order as the next turns.
+              held: [], hearing: 0, muted: false, ending: false,
+              // True from the first sound of Margaret's voice until it stops: only then can she be interrupted.
+              audible: false,
+              // The latest exchange, while it can still be taken back: { student, reply, button }.
+              retract: null,
+              // What the server offered at the start; each new conversation goes back to these.
+              providerVoice: "browser", providerListen: "browser", voiceFails: 0, voiceNotice: false,
+              // A hint about a line that was lost stays until the student's next line is heard or typed.
+              stickyHint: false,
+              // The turn limit is reached (contract section 7): no more lines in this conversation.
+              limit: false,
+              // At the limit, something the student said did not reach Margaret (section 8): the hint keeps saying so.
+              notSent: false,
+              // The provider could not speak the pause message in this session: the browser voice says it.
+              supportVoiceFailed: false,
+              // Counts conversations in this page; recordings and held lines carry the number they began in.
+              conversation: 0 };
+const voiceReady = fetch("/voice").then(r => r.json()).then(info => {
+  app.voice = app.providerVoice = info.provider || "browser";
+  app.listen = app.providerListen = info.listen || "browser"; refresh();
+}).catch(() => {});
+const canRecord = !!(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+function micPossible() { return !!SpeechRecognition || (app.listen !== "browser" && canRecord); }
+
+// ---------- accent for speech recognition --------------------------------------------------
+// Default: the choice from last time, else the browser's own English setting, else British.
+(function setUpAccent() {
+  const select = document.getElementById("accent");
+  const offered = [...select.options].map(o => o.value);
+  let saved = null;
+  try { saved = localStorage.getItem("accent"); } catch (e) { /* storage may be blocked */ }
+  const fromBrowser = (navigator.languages || [navigator.language]).find(l => offered.includes(l));
+  select.value = offered.includes(saved) ? saved : (fromBrowser || "en-GB");
+  select.onchange = () => { try { localStorage.setItem("accent", select.value); } catch (e) { /* fine */ } };
+})();
+
+// ---------- voices -------------------------------------------------------------------------
+function loadVoices() { if (canSpeak) app.voices = speechSynthesis.getVoices(); }
+if (canSpeak) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+
+function pickVoice(role) {
+  const british = app.voices.filter(v => /en[-_]GB/i.test(v.lang));
+  const english = app.voices.filter(v => /^en/i.test(v.lang));
+  // Browsers do not say whether a voice is male or female, so this goes by the voice's name.
+  // A female voice from any English accent beats a male British one: Margaret must sound like
+  // a woman first, British second. (Windows without the UK language pack has only Zira/Heera.)
+  const femaleNames = /female|libby|sonia|hazel|susan|maisie|serena|kate|martha|zira|heera|neerja|aria|jenny|michelle|emma|ava|samantha|karen|moira|tessa|fiona|catherine|natasha|clara|linda|molly/i;
+  const maleNames = /\bmale\b|david|mark|george|ravi|ryan|thomas|guy|daniel|james|richard|william|oliver|alex|fred|prabhat|liam|christopher|eric|roger|steffan|andrew|brian/i;
+  const margaret = british.find(v => femaleNames.test(v.name)) || english.find(v => femaleNames.test(v.name))
+    || british.find(v => !maleNames.test(v.name)) || english.find(v => !maleNames.test(v.name))
+    || british[0] || english[0] || null;
+  if (role === "margaret") return margaret;
+  // The support message uses a different voice from Margaret's where one exists, so it is
+  // clear that it is not her speaking.
+  return english.find(v => v !== margaret && !femaleNames.test(v.name))
+      || english.find(v => v !== margaret) || margaret;
+}
+
+function stopSpeaking() {
+  app.speechGeneration += 1;
+  app.speaking = 0; app.audible = false;
+  if (canSpeak) speechSynthesis.cancel();
+  if (app.audio) { app.audio.pause(); app.audio = null; }
+  app.audioChain = Promise.resolve();
+}
+
+// Margaret speaks with the provider's voice when the server has one; the support message and
+// every failure use the browser's own voice, so a pause never sounds like her and a provider
+// problem never leaves the student in silence.
+function speak(text, role, onFirstSound) {
+  if (app.voice === "browser" || !text || !app.sessionId || (role === "support" && app.supportVoiceFailed)) {
+    speakWithBrowser(text, role, onFirstSound); return;
+  }
+  app.speaking += 1;
+  const generation = app.speechGeneration;
+  const live = () => generation === app.speechGeneration;
+  // Ask for the audio now, so later sentences load while earlier ones play; play them in order.
+  const clip = post("/speak", { session_id: app.sessionId, text, role: role === "support" ? "support" : "margaret" }).then(r => r.blob());
+  clip.catch(() => {});
+  app.audioChain = app.audioChain.then(async () => {
+    if (!live()) return;
+    let blob;
+    try { blob = await clip; } catch (error) {
+      if (!live()) return;
+      // Margaret's voice failing must not silence the pause message's voice, and the reverse.
+      // This sentence is said by the browser voice and the provider is tried again for the next
+      // one. 429 (the session's voice limit) or two failed sentences in a row: the browser voice
+      // for the rest of this session, and the student is told once.
+      if (role === "support") app.supportVoiceFailed = true;
+      else if (error.status === 429) changeVoice("Margaret's voice has changed because this session reached its voice limit.");
+      else if (++app.voiceFails >= 2) changeVoice("Margaret's voice has changed because the voice service did not answer twice in a row.");
+      app.speaking = Math.max(0, app.speaking - 1);
+      await new Promise(resolve => speakWithBrowser(text, role, onFirstSound, resolve));
+      return;
+    }
+    if (role !== "support") app.voiceFails = 0;
+    if (!live()) return;
+    await new Promise(resolve => {
+      const url = URL.createObjectURL(blob);
+      const audio = new Audio(url);
+      // Margaret a little brisker than the provider's pace (0.93 was tried and felt too slow).
+      audio.playbackRate = role === "margaret" ? 1.08 : 1.0;
+      app.audio = audio;
+      const finish = () => {
+        URL.revokeObjectURL(url);
+        if (app.audio === audio) app.audio = null;
+        if (live()) { app.speaking = Math.max(0, app.speaking - 1); refresh(); maybeListenAgain(); }
+        resolve();
+      };
+      audio.onplaying = () => { if (!live()) return; app.audible = true; if (onFirstSound) onFirstSound(); };
+      audio.onended = audio.onerror = finish;
+      // The browser refused to play the clip: say this sentence with its own voice instead.
+      audio.play().catch(() => {
+        audio.onended = audio.onerror = null;
+        URL.revokeObjectURL(url);
+        if (app.audio === audio) app.audio = null;
+        if (!live()) { resolve(); return; }
+        app.speaking = Math.max(0, app.speaking - 1);
+        speakWithBrowser(text, role, onFirstSound, resolve);
+      });
+    });
+  });
+  refresh();
+}
+
+function changeVoice(told) {
+  if (app.voice === "browser") return;
+  app.voice = "browser";
+  showHint(told);
+  if ($("browser-notice").hidden) { $("browser-notice").textContent = told; $("browser-notice").hidden = false; app.voiceNotice = true; }
+}
+
+function speakWithBrowser(text, role, onFirstSound, onEnd) {
+  if (!canSpeak || !text) { if (onFirstSound) onFirstSound(); if (onEnd) onEnd(); return; }
+  const utterance = new SpeechSynthesisUtterance(text);
+  const voice = pickVoice(role);
+  if (voice) { utterance.voice = voice; utterance.lang = voice.lang; } else { utterance.lang = "en-GB"; }
+  utterance.rate = role === "margaret" ? 0.9 : 1.0;
+  utterance.pitch = role === "margaret" ? 0.9 : 1.0;
+  app.speaking += 1;
+  // Events from speech that was cut off (see stopSpeaking) arrive late and must not be counted.
+  const generation = app.speechGeneration;
+  utterance.onstart = () => { if (generation !== app.speechGeneration) return; app.audible = true; if (onFirstSound) onFirstSound(); };
+  utterance.onend = utterance.onerror = () => {
+    if (generation !== app.speechGeneration) return;
+    app.speaking = Math.max(0, app.speaking - 1); refresh(); maybeListenAgain();
+    if (onEnd) onEnd();
+  };
+  speechSynthesis.speak(utterance);
+  refresh();
+}
+
+// ---------- transcript -----------------------------------------------------------------------
+function addBubble(speaker, text, turn) {
+  const bubble = document.createElement("div");
+  bubble.className = "bubble " + speaker;
+  if (turn) bubble.dataset.turn = turn;
+  const who = document.createElement("span");
+  who.className = "who";
+  who.textContent = { student: "You", margaret: "Margaret", support: "A message for you (not Margaret)", problem: "Something went wrong" }[speaker]
+                  + (turn && speaker === "student" ? " · turn " + turn : "");
+  const body = document.createElement("span");
+  body.className = "body";
+  body.textContent = text;
+  bubble.append(who, body);
+  $("transcript").append(bubble);
+  bubble.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  return bubble;
+}
+
+function setStatus(text) { $("status").textContent = text; }
+
+function refresh() {
+  const active = app.status === "active";
+  // Speaking does not lock the controls: pressing the mic or Send while Margaret is talking
+  // cuts her off, as it would in person. (Browsers also sometimes never report that speech
+  // ended, which would otherwise leave the buttons stuck.)
+  const free = active && !app.busy;
+  if (!app.speaking) app.audible = false;
+  $("mic").disabled = !free && !app.listening || !micPossible() || app.limit;
+  $("mic").textContent = app.listening ? "Listening… press when done" : "Press to speak";
+  $("mic").classList.toggle("listening", app.listening);
+  $("typed-send").disabled = !free || app.limit;
+  $("typed-text").disabled = !active || app.limit;
+  $("end").disabled = app.busy || app.status === "ended" || app.status === "starting";
+  $("talk-panel").hidden = app.status === "ended" || app.status === "paused_for_support" || !$("consent").hidden;
+  $("support-panel").hidden = app.status !== "paused_for_support";
+  if (app.retract) app.retract.button.hidden = !free || app.limit;
+  if (app.listening) setStatus(app.busy ? "Listening… Margaret will hear this next." : "Listening…");
+  else if (app.held.length) setStatus("Heard you. Margaret will get that as soon as this answer finishes.");
+  else if (app.hearing) setStatus("Working out what you said…");
+  else if (app.busy && app.limit) setStatus("Passing on what you had already said…");
+  else if (app.busy) setStatus("Margaret is thinking…");
+  else if (app.speaking) setStatus("Speaking…");
+  else if (active && app.limit) setStatus("That is the end of this practice.");
+  else if (active) setStatus(micPossible() ? "Your turn." : "Your turn. Type what you would say.");
+}
+
+// ---------- server ---------------------------------------------------------------------------
+async function post(path, body) {
+  const response = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" },
+                                       body: body ? JSON.stringify(body) : undefined });
+  if (!response.ok) {
+    let detail = response.statusText;
+    try { detail = (await response.json()).detail || detail; } catch (e) { /* not JSON */ }
+    const error = new Error(typeof detail === "string" ? detail : "The request was not accepted.");
+    error.status = response.status;  // callers route on it (429 from /speak, 409 from retract)
+    throw error;
+  }
+  return response;
+}
+
+async function startSession() {
+  $("transcript").replaceChildren(); $("feedback").hidden = true; $("hint").hidden = true;
+  $("session-cost").hidden = true;
+  app.status = "starting"; app.lastTurn = 0; pendingWait = null; stopSpeaking();
+  app.held = []; app.muted = false; app.stickyHint = false; app.limit = false; app.notSent = false; app.conversation += 1; clearRetract();
+  // Voice and listening problems belong to the session they happened in: a new conversation
+  // starts clean, with the provider's voice and the server's listening back and the counts at zero.
+  if (app.voiceNotice) { app.voiceNotice = false; $("browser-notice").hidden = true; }
+  app.voice = app.providerVoice; app.voiceFails = 0; app.supportVoiceFailed = false;
+  if (app.listen !== app.providerListen) {
+    if (canSpeak) $("browser-notice").hidden = true;
+    app.listen = app.providerListen; app.recogniser = null; $("handsfree").disabled = false;
+    setUpRecogniser();
+  } else if (app.recogniser && app.recogniser.reset) app.recogniser.reset();
+  refresh();
+  try {
+    app.sessionId = (await (await post("/session")).json()).session_id;
+    app.status = "active";
+    if (app.recogniser && app.recogniser.prepare) app.recogniser.prepare();  // the microphone is let go at End
+  } catch (error) {
+    refresh();
+    setStatus("Could not start: " + error.message + " Is the server running?");
+    return;
+  }
+  refresh();
+  focusTurn();  // the button that was pressed (Start, or "Start a new conversation") is hidden now
+}
+
+// Put the keyboard focus on the first control the student can use in the conversation.
+function focusTurn() {
+  if (app.status !== "active") return;
+  if (app.limit) $("end").focus();
+  else (micPossible() ? $("mic") : $("typed-text")).focus();
+}
+
+// The turn limit (contract sections 7 and 8): the done event said turns_left 0, or the server refused a
+// line because of the turn limit. Listening stops, the controls for a new line are disabled (refresh)
+// and "That is not what I said" goes. A recording still in progress is thrown away and the student is
+// told. A line already heard (held, or being turned into text) is NOT dropped: it goes to the server
+// one at a time (sendHeld), which checks it for distress and either steps out as on any turn or
+// refuses it, and then the student is told it was not sent. A new conversation clears all of this.
+const LIMIT_TEXT = "That is the end of this practice. Press End and get feedback.";
+const LIMIT_DROPPED = " What you said after Margaret's last answer was not sent.";
+function reachLimit(dropped) {
+  if (dropped || app.listening) app.notSent = true;
+  app.limit = true; app.stickyHint = false;
+  dropListening(); clearRetract();
+  if (!app.held.length) $("interim").textContent = "";
+  $("hint").textContent = LIMIT_TEXT + (app.notSent ? LIMIT_DROPPED : ""); $("hint").hidden = false;
+}
+
+async function sendLine(text, speechEndedAt, held) {
+  text = text.trim();
+  // At the limit only a line that was already heard goes out (held); nothing new does.
+  if (!text || app.busy || app.status !== "active" || (app.limit && !held)) return;
+  app.busy = true; app.muted = false;
+  // A held line goes by itself, so it must not wipe a hint about another line that was lost.
+  // The turn-limit sentence stays whatever is sent.
+  if (!app.limit && !(held && app.stickyHint)) { $("hint").hidden = true; app.stickyHint = false; }
+  $("interim").textContent = app.held.length ? "Heard, waiting to send: " + app.held.map(line => line.text).join(" ") : "";
+  clearRetract();  // only the latest line can be taken back, and not while a turn is in progress
+  const studentBubble = addBubble("student", text);
+  refresh();
+  let replyBubble = null, firstSound = true, done = null, failed = false, atLimit = false, refusedAtLimit = false;
+  const startedAt = speechEndedAt || performance.now();
+  try {
+    const response = await post("/turn/stream", { session_id: app.sessionId, text });
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = "";
+    const handle = (event) => {
+      if (event.type === "sentence" || event.type === "replace") {
+        if (event.type === "replace") { stopSpeaking(); if (replyBubble) replyBubble.remove(); replyBubble = null; }
+        if (!replyBubble) replyBubble = addBubble(event.speaker, "");
+        const body = replyBubble.querySelector(".body");
+        body.textContent = (body.textContent ? body.textContent + " " : "") + event.text;
+        const report = firstSound ? () => reportWait(startedAt) : null;
+        firstSound = false;
+        // Once the student has talked over her, or a line of theirs with words in it is waiting,
+        // the rest of this reply is shown but not spoken. Sound alone does not do this: a cough
+        // while she is thinking leaves her reply as it is. The pause message is always spoken.
+        if (!app.muted || event.speaker === "support") speak(event.text, event.speaker, report);
+      } else if (event.type === "done") {
+        done = event;
+      } else if (event.type === "error") {
+        // The session changed while this line was waiting (for example it was paused).
+        app.status = event.status || app.status;
+        studentBubble.remove();
+        failed = true;
+        // A line that queued behind the last allowed turn is refused here, not with a 409.
+        if (/turn limit/i.test(event.detail || "")) refusedAtLimit = true;
+      }
+    };
+    for (;;) {
+      const { value, done: finished } = await reader.read();
+      buffer += decoder.decode(value || new Uint8Array(), { stream: !finished });
+      const lines = buffer.split("\n");
+      buffer = lines.pop();
+      for (const line of lines) if (line.trim()) handle(JSON.parse(line));
+      if (finished) break;
+    }
+    if (done) {
+      app.status = done.status;
+      const studentTurn = done.turn - 1;
+      studentBubble.dataset.turn = studentTurn;
+      studentBubble.querySelector(".who").textContent = "You · turn " + studentTurn;
+      if (replyBubble) replyBubble.dataset.turn = done.turn;
+      app.lastTurn = done.turn; sendTiming();
+      // Not at the limit: the practice is over, and the controls to say it again are disabled.
+      if (replyBubble && done.status === "active" && done.turns_left !== 0 && !app.limit) offerRetract(studentBubble, replyBubble);
+      if (done.suggest_end === "agreed") suggestEnd("Margaret seems comfortable with you now. Carry on, or end and get your feedback when you are ready.");
+      atLimit = done.turns_left === 0;  // missing on an older server: then nothing changes
+      if (done.suggest_end === "turn_limit" && !atLimit) suggestEnd("That is the longest this practice runs. Press End and get feedback.");
+      showDebug({ turn: done.turn, speaker: done.speaker, trust: done.trust, server_wait_ms: done.wait_ms,
+                  session_cost_usd: done.session_cost_usd, status: done.status });
+    } else if (!failed) {
+      addBubble("problem", "The reply was cut off before it finished. Please say that again.");
+    }
+  } catch (error) {
+    if (error.status === 409 && /turn limit/i.test(error.message)) {
+      // The server took no more lines: this one was not part of the conversation.
+      studentBubble.remove(); reachLimit(true);
+    } else addBubble("problem", "That could not be sent: " + error.message + " Please try again.");
+  }
+  app.busy = false;
+  if (refusedAtLimit) reachLimit(true);
+  else if (atLimit) reachLimit();
+  // Paused or ended by this turn: nothing half-heard or waiting may be sent into it.
+  if (app.status !== "active") { dropListening(); app.held = []; $("interim").textContent = ""; }
+  refresh();
+  // The controls for a new line are hidden (pause) or disabled (turn limit): move the keyboard focus.
+  if (app.status === "paused_for_support") $("support-heading").focus();
+  else if (app.limit && app.status === "active") $("end").focus();
+  if (!sendHeld()) maybeListenAgain();
+}
+
+// Lines heard while a turn was in flight wait here and go as the next turns, in order. Nothing the
+// student said is ever cut: a new line is joined to the waiting one only while the two together
+// fit in one turn (1200 characters, the server's MAX_STUDENT_CHARS); otherwise it waits separately.
+function holdLine(text, endedAt) {
+  const last = app.held[app.held.length - 1];
+  if (last && (last.text + " " + text).length <= 1200) { last.text += " " + text; last.endedAt = endedAt; }
+  else app.held.push({ text, endedAt, conversation: app.conversation });
+  $("interim").textContent = "Heard, waiting to send: " + app.held.map(line => line.text).join(" ");
+}
+
+function sendHeld() {
+  if (!app.held.length || app.busy) return false;
+  const line = app.held.shift();
+  if (app.status !== "active" || line.conversation !== app.conversation) { app.held = []; refresh(); return false; }
+  sendLine(line.text, line.endedAt, true);
+  return true;
+}
+
+// ---------- "That is not what I said" ------------------------------------------------------------
+// Shown on the latest student line only, once Margaret has answered it and nothing is in flight.
+function offerRetract(student, reply) {
+  clearRetract();
+  const button = el("button", "retract", "That is not what I said");
+  button.type = "button";
+  button.title = "Take this line and Margaret's answer out of the conversation";
+  button.onclick = retractLast;
+  student.append(button);
+  app.retract = { student, reply, button };
+}
+
+function clearRetract() {
+  if (app.retract) app.retract.button.remove();
+  app.retract = null;
+}
+
+async function retractLast() {
+  const last = app.retract;
+  if (!last || app.busy || app.status !== "active" || app.limit) return;
+  app.busy = true; last.button.disabled = true; refresh(); setStatus("Taking that line back…");
+  try {
+    const result = await (await post("/session/" + app.sessionId + "/retract")).json();
+    stopSpeaking();
+    last.student.remove(); last.reply.remove(); app.retract = null;
+    app.status = result.status || app.status;
+    if (typeof result.turn === "number") app.lastTurn = result.turn;
+    pendingWait = null;
+    showHint("That line and Margaret's answer have been taken out and will not count. Say it again, or type it.");
+  } catch (error) {
+    if (error.status === 409) {
+      clearRetract();
+      // After an attempt whose answer never arrived, a 409 may mean the server did take it out.
+      showHint(last.tried
+        ? "That line may already have been taken out: the first try got no answer, and it cannot be taken back twice. If Margaret answers as if she did not hear it, say it again."
+        : "That line can no longer be taken back (" + error.message + "). The conversation is unchanged; carry on from here.");
+    } else {
+      last.tried = true;
+      last.button.disabled = false;
+      showHint("That could not be taken back just now (" + error.message + "). The conversation is unchanged; try again, or carry on.");
+    }
+  }
+  app.busy = false;
+  refresh();
+  // The control that had the keyboard focus is gone: put the focus somewhere useful.
+  if (!app.retract) (app.limit ? $("end") : micPossible() ? $("mic") : $("typed-text")).focus();
+  if (!sendHeld()) maybeListenAgain();
+}
+
+let pendingWait = null;
+function reportWait(startedAt) {
+  pendingWait = Math.round(performance.now() - startedAt);
+  showDebug({ heard_to_voice_ms: pendingWait });
+  if (!app.busy) sendTiming();  // otherwise it is sent when the "done" event gives the turn number
+}
+
+function sendTiming() {
+  if (pendingWait === null || !app.lastTurn) return;
+  post("/session/" + app.sessionId + "/timing",
+       { turn: app.lastTurn, speech_end_to_audio_ms: pendingWait }).catch(() => {});
+  pendingWait = null;
+}
+
+// The one hint line under the controls. Two kinds of hint share it:
+//  - a lost-line hint (the caller sets app.stickyHint after showHint): the student has to say a line
+//    again, so it stays until their next line is heard or typed, or a new conversation starts;
+//  - an ordinary hint: replaced by the next hint and cleared when the next line is sent.
+// showHint replaces whatever is there. Advice that can wait must go through suggestEnd instead.
+// Once the turn limit is reached its sentence stays first; a later hint (a voice change) follows it.
+function showHint(text) { $("hint").textContent = app.limit ? LIMIT_TEXT + " " + text : text; $("hint").hidden = false; }
+
+// "You could end here" is advice, not something the student must act on. While a lost-line hint is
+// showing it is added after that hint, never in its place, and goes when the lost-line hint goes.
+function suggestEnd(text) {
+  const hint = $("hint");
+  if (!(app.stickyHint && !hint.hidden)) { showHint(text); return; }
+  if (!hint.textContent.includes(text)) hint.textContent = hint.textContent + " " + text;
+}
+
+// One plain sentence from the `cost` object of the end response (contract section 5), or "" when the
+// server sent none or it is not usable. Money is in US dollars; the parts keep their units.
+function costLine(cost) {
+  const number = (value) => typeof value === "number" && Number.isFinite(value) && value >= 0;
+  if (!cost || typeof cost !== "object" || !number(cost.total_usd)) return "";
+  // A part under a tenth of a cent is said in words: "$0.000" under a total that is not zero reads as free.
+  const usd = (value) => value > 0 && value < 0.001 ? "less than $0.001" : "$" + value.toFixed(3);
+  const count = (value, unit) => Math.round(value).toLocaleString("en-GB") + " " + unit + (Math.round(value) === 1 ? "" : "s");
+  const parts = [];
+  if (number(cost.claude_usd)) parts.push("Claude " + usd(cost.claude_usd));
+  if (cost.listen_provider === "browser") parts.push("listening in the browser, no charge");
+  else if (number(cost.listen_usd)) parts.push("listening " + usd(cost.listen_usd)
+    + (number(cost.listen_seconds) ? " (" + Math.round(cost.listen_seconds).toLocaleString("en-GB") + " s)" : ""));
+  if (cost.voice_provider === "browser") parts.push("voice in the browser, no charge");
+  else if (number(cost.voice_usd)) parts.push("voice " + usd(cost.voice_usd)
+    + (number(cost.voice_chars) ? " (" + count(cost.voice_chars, "character") + ")" : ""));
+  const total = cost.total_usd > 0 && cost.total_usd < 0.005 ? "less than $0.01" : "about $" + cost.total_usd.toFixed(2);
+  return "This session cost " + total + (parts.length ? ": " + parts.join(", ") : "") + ".";
+}
+
+const debugState = {};
+function showDebug(fields) {
+  if (!DEBUG) return;
+  Object.assign(debugState, fields);
+  $("debug-card").hidden = false;
+  $("debug").textContent = Object.entries(debugState).map(([k, v]) => k + ": " + v).join("\n");
+}
+
+// ---------- microphone -----------------------------------------------------------------------
+// Listening through the server (Deepgram). It records until the student pauses for about two
+// seconds or presses the button again, so a slow or halting sentence is not cut off after its
+// first word. It has the same start/stop/abort shape as the browser's recogniser.
+function makeServerEar() {
+  // TICK: how often loudness is measured. ROLL and LEAD: while hands-free is armed two short spare
+  // recordings run half a second apart and are thrown away in the page, so that when speech is
+  // noticed there is already a recording holding the 0.4 to 0.9 s before that moment.
+  const TICK = 50, ROLL = 500, LEAD = 400;
+  let stream = null, context = null, analyser = null, samples = null, timer = null, opening = null;
+  let rolls = [], clip = null, discard = false, pressed = false, lastLoud = null, began = 0, loudTicks = 0;
+  let floor = 0.003, failures = 0, gaveUp = false, overTicks = 0;
+
+  function loudness() {
+    analyser.getFloatTimeDomainData(samples);
+    let sum = 0; for (const x of samples) sum += x * x;
+    return Math.sqrt(sum / samples.length);
+  }
+
+  // Ask for the microphone once and keep it open until End. Sound is only measured and kept in
+  // the page until the student speaks or presses the button; nothing is sent anywhere before that.
+  function prepare() {
+    if (stream) return Promise.resolve(true);
+    if (gaveUp) return Promise.resolve(false);
+    if (!opening) opening = open().finally(() => { opening = null; });
+    return opening;
+  }
+
+  async function open() {
+    let granted;
+    try {
+      granted = await navigator.mediaDevices.getUserMedia(
+        { audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    } catch (error) {
+      showHint("The microphone is blocked or missing. Allow it for this page, or type instead.");
+      return false;
+    }
+    // Answered only after End (or after the browser took over): the microphone is not kept.
+    if (app.status === "ended" || gaveUp) { granted.getTracks().forEach(track => track.stop()); return false; }
+    stream = granted;
+    context = new AudioContext();
+    if (context.state === "suspended") context.resume();
+    // 2048 samples is about 43 ms, so each 50 ms tick sees nearly all of the sound since the last.
+    analyser = context.createAnalyser(); analyser.fftSize = 2048;
+    context.createMediaStreamSource(stream).connect(analyser);
+    samples = new Float32Array(analyser.fftSize);
+    timer = setInterval(tick, TICK);
+    return true;
+  }
+
+  // Let the microphone go: after End, and when the browser takes over listening.
+  function release() {
+    discard = true; stop(); clearRolls(); loudTicks = 0;
+    if (timer !== null) clearInterval(timer);
+    timer = null;
+    if (stream) stream.getTracks().forEach(track => track.stop());
+    if (context && context.close) context.close();
+    stream = null; context = null;
+  }
+
+  function record() {
+    const take = { chunks: [], startedAt: performance.now(), recorder: new MediaRecorder(stream) };
+    take.recorder.ondataavailable = (event) => { if (event.data.size) take.chunks.push(event.data); };
+    take.recorder.start();
+    return take;
+  }
+  function scrap(take) {
+    take.recorder.ondataavailable = null; take.recorder.onstop = null; take.chunks = [];
+    if (take.recorder.state !== "inactive") take.recorder.stop();
+  }
+  function clearRolls() { rolls.forEach(scrap); rolls = []; }
+
+  // The spare recording to keep when speech is noticed: the newest one that already holds LEAD ms,
+  // so the lead-in silence that gets uploaded stays short.
+  function takeRoll(now) {
+    const ready = rolls.filter(take => now - take.startedAt >= LEAD);
+    const kept = ready.length ? ready[ready.length - 1] : rolls[0];
+    rolls.filter(take => take !== kept).forEach(scrap);
+    rolls = [];
+    return kept;
+  }
+
+  // After a button press the student has said they are speaking, so a quiet voice counts: the bar
+  // sits just above the room's own noise instead of at the level a normal voice reaches.
+  function pressedBar() { return Math.min(0.015, Math.max(0.006, floor * 3)); }
+
+  function tick() {
+    const now = performance.now(), level = loudness();
+    if (app.listening) {
+      // While her voice is playing only sound over the interrupting bar counts as the student, so
+      // her own voice from the speakers neither keeps the recording open nor stops her.
+      const overHer = !pressed && app.speaking > 0 && app.audible;
+      if (level > (pressed ? pressedBar() : overHer ? 0.04 : 0.015)) lastLoud = now;
+      // Her reply began to play while the student was already being recorded: if they are still
+      // talking over it for 0.3 s she stops at once, as for any interruption.
+      overTicks = overHer && level > 0.04 ? overTicks + 1 : 0;
+      if (overTicks >= 6) { overTicks = 0; stopSpeaking(); if (app.busy) app.muted = true; }
+      const pausedAfterSpeaking = lastLoud && now - lastLoud > 2000;
+      // Only after a button press. The clip is still sent: the speech service is a better judge of
+      // a very quiet voice than a loudness bar, and an empty answer gives the "did not catch" hint.
+      const nothingLoud = !lastLoud && now - began > 8000;
+      if (pausedAfterSpeaking || nothingLoud || now - began > 45000) stop();
+      return;
+    }
+    // One switch, hands-free: whenever the student starts talking, the page listens, and if
+    // Margaret is speaking she stops. With it off, only the button starts listening.
+    // It stays armed while Margaret is thinking or her reply is still arriving; a line said then
+    // is held and sent as the next turn (see holdLine). Until her voice is actually playing, sound
+    // alone changes nothing about her reply: it is recorded, and only words in it count (finish).
+    const armed = $("handsfree").checked && app.status === "active" && !app.ending && !app.limit;
+    if (!armed) { clearRolls(); loudTicks = 0; return; }
+    if (!app.speaking && level < 0.015) floor = floor * 0.95 + level * 0.05;
+    if (!rolls.length || now - rolls[rolls.length - 1].startedAt >= ROLL) {
+      try { rolls.push(record()); } catch (error) { /* the microphone went away; the button will ask again */ }
+      while (rolls.length > 2) scrap(rolls.shift());
+    }
+    // Interrupting: the bar is higher and the sound must last longer while Margaret is speaking,
+    // so her own voice from the speakers does not set it off; headphones make this more reliable.
+    // Otherwise 0.1 s of sound is enough, so a one-word answer is heard.
+    const overHer = app.speaking > 0 && app.audible;
+    loudTicks = level > (overHer ? 0.04 : 0.025) ? loudTicks + 1 : 0;
+    if (loudTicks >= (overHer ? 6 : 2)) {
+      loudTicks = 0;
+      if (overHer) { stopSpeaking(); if (app.busy) app.muted = true; }
+      begin(takeRoll(now), false, app.busy && !overHer);
+    }
+  }
+
+  // beside: started by sound while a turn was in flight and her voice was not playing.
+  function begin(take, byButton, beside) {
+    const mine = clip = take || record();
+    mine.conversation = app.conversation; mine.beside = !!beside; overTicks = 0;
+    mine.recorder.onstop = () => finish(mine);
+    discard = false; pressed = byButton; began = performance.now(); lastLoud = byButton ? null : began;
+    app.listening = true; app.speechEndedAt = null;
+    if (!app.held.length) $("interim").textContent = "";
+    refresh();
+  }
+
+  // The button. Nothing from before the press is sent: the recording starts here.
+  async function start() {
+    if (!(await prepare()) || app.listening || app.limit) return;
+    clearRolls(); loudTicks = 0;
+    begin(null, true, false);
+  }
+
+  function stop() {
+    if (clip && clip.recorder.state !== "inactive") { app.speechEndedAt = lastLoud || performance.now(); clip.recorder.stop(); }
+  }
+  function abort() { discard = true; stop(); }
+
+  async function finish(take) {
+    app.listening = false;
+    if (clip === take) clip = null;
+    const endedAt = app.speechEndedAt, blob = new Blob(take.chunks, { type: take.recorder.mimeType || "audio/webm" });
+    if (discard || !blob.size || app.status !== "active") { refresh(); return; }
+    // With no turn in flight the controls are held while the words are worked out, as before.
+    // With one in flight (Margaret thinking or answering) this runs beside it and the line waits.
+    const alone = !app.busy;
+    if (alone) app.busy = true;
+    app.hearing += 1; refresh();
+    let status = 0, text = "";
+    try {
+      const response = await fetch("/transcribe?session_id=" + encodeURIComponent(app.sessionId)
+        + "&language=" + encodeURIComponent($("accent").value),
+        { method: "POST", headers: { "Content-Type": blob.type || "audio/webm" }, body: blob });
+      status = response.status;
+      if (response.ok) text = ((await response.json()).text || "").trim();
+    } catch (error) { status = 0; /* no answer at all: counted like a 502 */ }
+    app.hearing -= 1;
+    if (alone) app.busy = false;
+    // The conversation this was recorded in has ended, paused or been replaced: it goes nowhere.
+    if (take.conversation !== app.conversation || app.status !== "active") { refresh(); return; }
+    // The turn limit was reached while these words were being worked out: they still go to the server,
+    // after any line already waiting (section 8). Words that could not be worked out were not sent.
+    if (app.limit) {
+      if (status === 200 && text) holdLine(text, endedAt);
+      else if (status !== 200) reachLimit(true);
+      refresh(); sendHeld(); return;
+    }
+    if (status === 200) {
+      failures = 0;
+      if (!text) {
+        // A noise beside a turn in flight was not a line: her reply carries on and nothing is said about it.
+        if (!take.beside) showHint("I did not catch any words. Please say that again, or type it.");
+      } else {
+        if (app.stickyHint) { app.stickyHint = false; $("hint").hidden = true; }
+        // Words said beside a turn in flight: now, and only now, the rest of her reply is silenced.
+        if (take.beside) { stopSpeaking(); if (app.busy) app.muted = true; }
+        if (app.busy) holdLine(text, endedAt);
+        else { $("interim").textContent = text; refresh(); sendLine(text, endedAt); return; }
+      }
+    } else if (status === 413) {
+      showHint("That was too much to take in at once. Please say one thing at a time."); app.stickyHint = true;
+    } else if (status === 429) {
+      giveUp("This session has used up its listening allowance");
+    } else if (status === 503) {
+      giveUp("The speech service is not available");
+    } else if (++failures >= 2) {
+      giveUp("The speech service did not answer twice in a row");
+    } else {
+      showHint("The speech service did not answer, so that line was not heard. Please say that again."); app.stickyHint = true;
+    }
+    refresh();
+    sendHeld();
+  }
+
+  // The browser listens for the rest of the session. Hands-free then means something else (it
+  // cannot interrupt), so its label goes back and the choice is switched off for the student to make.
+  function giveUp(why) {
+    if (gaveUp) return;
+    gaveUp = true;
+    release();
+    app.listen = "browser"; app.recogniser = null;
+    $("handsfree").checked = false;
+    $("handsfree-label").textContent = "Listen again automatically after Margaret answers";
+    setUpRecogniser();
+    if (app.recogniser) showHint(why + ", so your browser will listen from now on. Press the button and say that again, or type it.");
+    else {
+      $("handsfree").disabled = true;
+      showHint(why + ", and this browser cannot listen by itself. Please type what you would say.");
+    }
+    app.stickyHint = true;
+  }
+
+  // A new conversation: earlier failures do not count against it.
+  function reset() { failures = 0; }
+
+  return { start, stop, abort, prepare, release, reset };
+}
+
+function setUpRecogniser() {
+  if (app.listen !== "browser" && canRecord) {
+    app.recogniser = makeServerEar();
+    app.recogniser.prepare();  // asks for the microphone now, so interrupting works from turn 1
+    $("handsfree").checked = true;
+    $("handsfree-label").textContent = "Hands-free: listen whenever I speak, even while Margaret is talking (headphones work best)";
+    return;
+  }
+  if (!SpeechRecognition) {
+    $("browser-notice").hidden = false;
+    $("browser-notice").textContent = "This browser cannot listen through the microphone. Use Chrome or Edge on a computer for voice, or type your lines below. Margaret will still answer aloud.";
+    return;
+  }
+  const recogniser = new SpeechRecognition();
+  // The accent the student picked on the start card: a wrong one makes short words go astray
+  // ("hey" heard as "he", "hi" as "high").
+  recogniser.lang = $("accent").value; recogniser.interimResults = true; recogniser.continuous = false;
+  recogniser.onstart = () => { app.listening = true; app.heard = ""; app.speechEndedAt = null; refresh(); };
+  recogniser.onresult = (event) => {
+    let finalText = "", interim = "";
+    for (const result of event.results) (result.isFinal ? (finalText += result[0].transcript) : (interim += result[0].transcript));
+    app.heard = finalText; app.speechEndedAt = performance.now();
+    $("interim").textContent = (finalText + " " + interim).trim();
+  };
+  recogniser.onerror = (event) => {
+    const reasons = { "not-allowed": "The microphone is blocked. Allow it for this page, or type instead.",
+                      "service-not-allowed": "Speech recognition is not allowed here. Type instead.",
+                      "no-speech": "I did not hear anything. Press the button and try again.",
+                      "audio-capture": "No microphone was found. Type instead.",
+                      "network": "Speech recognition needs an internet connection. Type instead." };
+    if (event.error !== "aborted") showHint(reasons[event.error] || "The microphone stopped (" + event.error + "). Try again, or type instead.");
+  };
+  recogniser.onend = () => {
+    app.listening = false;
+    const text = app.heard.trim(), endedAt = app.speechEndedAt;
+    refresh();
+    if (text) sendLine(text, endedAt);
+  };
+  app.recogniser = recogniser;
+}
+
+function toggleMic() {
+  if (!app.recogniser || app.limit) return;
+  if (app.listening) { app.recogniser.stop(); return; }
+  stopSpeaking();
+  try { app.recogniser.start(); } catch (e) { /* already started */ }
+}
+
+function dropListening() {
+  // Stop the microphone and throw away anything half-heard, so it is not sent as a line.
+  app.heard = "";
+  if (app.listening && app.recogniser) app.recogniser.abort();
+}
+
+function maybeListenAgain() {
+  if (app.recogniser && app.recogniser.prepare) return;  // the server ear starts by itself when it hears speech
+  if ($("handsfree").checked && app.recogniser && app.status === "active" && !app.busy && !app.limit
+      && app.speaking === 0 && !app.listening) toggleMic();
+}
+
+// ---------- pause, resume, end ---------------------------------------------------------------
+async function resumePractice() {
+  // A second press while the first is in flight (or while End is) does nothing.
+  if (app.busy || app.status !== "paused_for_support") return;
+  app.busy = true; $("resume").disabled = true; $("end-from-support").disabled = true;
+  try {
+    app.status = (await (await post("/session/" + app.sessionId + "/resume")).json()).status;
+    stopSpeaking();
+  } catch (error) { addBubble("problem", "Could not carry on: " + error.message + " Press the button to try again."); }
+  app.busy = false; $("resume").disabled = false; $("end-from-support").disabled = false;
+  refresh();
+  // The pause panel is hidden now (or, on a failure, its button was disabled): move the keyboard focus.
+  if (app.status === "paused_for_support") $("resume").focus(); else focusTurn();
+}
+
+async function endSession() {
+  if (app.busy) return;
+  app.busy = true; app.ending = true; app.held = []; dropListening(); stopSpeaking(); refresh();
+  setStatus("Writing your feedback…"); $("end").disabled = true; $("end-from-support").disabled = true;
+  try {
+    const card = await (await post("/session/" + app.sessionId + "/end")).json();
+    app.status = "ended";
+    clearRetract(); $("interim").textContent = "";
+    // The practice is over: let the microphone go (a new conversation asks for it again).
+    if (app.recogniser && app.recogniser.release) app.recogniser.release();
+    renderFeedback(card);
+  } catch (error) {
+    addBubble("problem", "Could not get feedback: " + error.message + " Press End again to retry.");
+  }
+  app.busy = false; app.ending = false; $("end-from-support").disabled = false;
+  refresh();
+  // The feedback heading took the focus in renderFeedback. If End failed, the button that was pressed
+  // was disabled meanwhile: give it the focus back so it can be pressed again.
+  if (app.status === "paused_for_support") $("end-from-support").focus();
+  else if (app.status !== "ended") $("end").focus();
+}
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function renderFeedback(card) {
+  const box = $("feedback");
+  const heading = el("h2", "", "Feedback");
+  heading.tabIndex = -1;  // takes the keyboard focus once the card is shown; not a tab stop
+  box.replaceChildren(heading, el("p", "", card.message));
+  if (card.outcome) box.append(el("p", "muted", card.outcome));
+  const headings = { communication: "Communication", consent: "Consent", dignity: "Dignity" };
+  if (card.feedback) box.append(el("p", "", card.feedback.summary));
+  for (const [key, title] of Object.entries(headings)) {
+    const evidence = card.evidence[key];
+    const written = card.feedback ? card.feedback[key] : null;
+    if (!evidence && !written) continue;
+    const section = el("div", "section");
+    section.append(el("h2", "", title));
+    const addPoint = (point, kind, label) => {
+      const row = el("p", "point " + kind, label + ": " + point.text);
+      const jump = el("button", "", "turn " + point.turn);
+      jump.type = "button"; jump.title = "Show the line this is about";
+      jump.onclick = () => flashTurn(point.turn);
+      row.append(jump); section.append(row);
+    };
+    // Written points under this heading. None (no written feedback, or every point for this heading
+    // was dropped by the code check): the behaviours counted in code are shown instead.
+    const points = written ? (written.went_well || []).length + (written.to_improve || []).length : 0;
+    if (written) {
+      (written.went_well || []).forEach(p => addPoint(p, "well", "Went well"));
+      (written.to_improve || []).forEach(p => addPoint(p, "improve", "To improve"));
+    }
+    let shownTags = 0;
+    if (evidence) {
+      // The tags come from an automatic check that is sometimes wrong. Beside written points
+      // only the positive ones are shown; the critical ones appear only when this heading has no
+      // written point to fall back on, and are worded as possibilities.
+      const tags = el("p", "muted", points ? "Also picked up: " : "An automatic check may have picked up (it can be wrong): ");
+      const add = (map, kind) => Object.entries(map || {}).forEach(([behaviour, turns]) => {
+        tags.append(el("span", "tag " + kind, behaviour.replaceAll("_", " ") + " (turn " + turns.join(", ") + ")"));
+        shownTags += 1;
+      });
+      add(evidence.positives, "pos"); if (!points) add(evidence.negatives, "neg");
+      if (shownTags) section.append(tags);
+    }
+    // Never "nothing" over a heading that has counted behaviours.
+    if (written && !points && !shownTags) section.append(el("p", "muted", "Nothing stood out under this heading."));
+    box.append(section);
+  }
+  if (card.feedback) {
+    const next = el("div", "section");
+    next.append(el("h2", "", "One thing to try next time"), el("p", "", card.feedback.one_thing_to_try));
+    box.append(next);
+  }
+  if (card.student_turns && (card.kind === "feedback" || card.kind === "evidence_only")) {
+    const basis = "Based on " + card.student_turns + " thing" + (card.student_turns === 1 ? "" : "s") + " you said."
+                + (card.confidence === "low" ? " That is not much to go on, so treat this as a first impression." : "");
+    box.append(el("p", "muted", basis + " Written by an AI from this conversation only. Talk it through with your trainer."));
+  }
+  const again = el("button", "primary", "Start a new conversation");
+  again.onclick = startSession;
+  box.append(again);
+  box.hidden = false;
+  // The cost of the session, on every kind of end card: a quiet line after the card, in reading
+  // order, plain text, never focused. An older server sends no `cost`: then there is no line.
+  let line = "";
+  try { line = costLine(card.cost); } catch (error) { line = ""; }
+  $("session-cost").textContent = line; $("session-cost").hidden = !line;
+  // The End button is hidden now: the focus goes to the top of the card, which is then scrolled to.
+  heading.focus({ preventScroll: true });
+  box.scrollIntoView({ behavior: "smooth" });
+  showDebug({ feedback_kind: card.kind, session_cost_usd: card.session_cost_usd, dropped_points: card.dropped_points });
+}
+
+function flashTurn(turn) {
+  const bubble = document.querySelector('.bubble[data-turn="' + turn + '"]');
+  if (!bubble) return;
+  bubble.scrollIntoView({ block: "center", behavior: "smooth" });
+  bubble.classList.add("flash");
+  setTimeout(() => bubble.classList.remove("flash"), 1800);
+}
+
+// ---------- wiring ---------------------------------------------------------------------------
+$("mic").onclick = toggleMic;
+$("end").onclick = endSession;
+$("end-from-support").onclick = endSession;
+$("resume").onclick = resumePractice;
+$("typed").onsubmit = (event) => {
+  event.preventDefault();
+  const text = $("typed-text").value;
+  $("typed-text").value = "";
+  dropListening(); stopSpeaking();
+  sendLine(text, performance.now());
+};
+if (!canSpeak) { $("browser-notice").hidden = false; $("browser-notice").textContent = "This browser cannot speak aloud, so Margaret's replies will be shown as text only."; }
+// Nothing is recorded or sent until the student has read the notice and pressed Start.
+$("start").onclick = async () => { $("consent").hidden = true; await voiceReady; setUpRecogniser(); startSession(); };
+refresh();
+</script>
+</body>
+</html>
