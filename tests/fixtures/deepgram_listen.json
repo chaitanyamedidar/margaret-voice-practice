@@ -1,0 +1,197 @@
+{
+ "metadata": {
+  "transaction_key": "deprecated",
+  "request_id": "01a2a993-0494-767d-95f9-699be9902f77",
+  "sha256": "768e81b8b5916a4ba4e7f0d1b43ddc02f8027f0e5f7dae9ea75acb56ab5ac0c2",
+  "created": "2026-12-24T19:41:54.515Z",
+  "duration": 5.6639376,
+  "channels": 1,
+  "models": [
+   "79282683-23f1-41e8-89f9-97c36bb01a4e",
+   "4663b642-2a35-4f64-aead-49bd93f91ec0"
+  ],
+  "model_info": {
+   "79282683-23f1-41e8-89f9-97c36bb01a4e": {
+    "name": "general-nova-3",
+    "version": "2026-12-23.19777",
+    "arch": "nova-3"
+   },
+   "4663b642-2a35-4f64-aead-49bd93f91ec0": {
+    "name": "entity-detector",
+    "version": "2026-10-16.69379"
+   }
+  }
+ },
+ "results": {
+  "channels": [
+   {
+    "alternatives": [
+     {
+      "transcript": "Hey there, Margaret. Hi. How are you today? Would you like a wash now or after your tea?",
+      "confidence": 1.0,
+      "words": [
+       {
+        "word": "hey",
+        "start": 0.16,
+        "end": 0.48,
+        "confidence": 0.9013672,
+        "punctuated_word": "Hey"
+       },
+       {
+        "word": "there",
+        "start": 0.48,
+        "end": 0.88,
+        "confidence": 0.9980469,
+        "punctuated_word": "there,"
+       },
+       {
+        "word": "margaret",
+        "start": 0.88,
+        "end": 1.52,
+        "confidence": 1.0,
+        "punctuated_word": "Margaret."
+       },
+       {
+        "word": "hi",
+        "start": 1.5999999,
+        "end": 2.1599998,
+        "confidence": 0.9995117,
+        "punctuated_word": "Hi."
+       },
+       {
+        "word": "how",
+        "start": 2.1599998,
+        "end": 2.32,
+        "confidence": 1.0,
+        "punctuated_word": "How"
+       },
+       {
+        "word": "are",
+        "start": 2.32,
+        "end": 2.48,
+        "confidence": 1.0,
+        "punctuated_word": "are"
+       },
+       {
+        "word": "you",
+        "start": 2.48,
+        "end": 2.6399999,
+        "confidence": 1.0,
+        "punctuated_word": "you"
+       },
+       {
+        "word": "today",
+        "start": 2.6399999,
+        "end": 3.1999998,
+        "confidence": 1.0,
+        "punctuated_word": "today?"
+       },
+       {
+        "word": "would",
+        "start": 3.1999998,
+        "end": 3.52,
+        "confidence": 1.0,
+        "punctuated_word": "Would"
+       },
+       {
+        "word": "you",
+        "start": 3.52,
+        "end": 3.6799998,
+        "confidence": 1.0,
+        "punctuated_word": "you"
+       },
+       {
+        "word": "like",
+        "start": 3.6799998,
+        "end": 3.84,
+        "confidence": 1.0,
+        "punctuated_word": "like"
+       },
+       {
+        "word": "a",
+        "start": 3.84,
+        "end": 4.0,
+        "confidence": 1.0,
+        "punctuated_word": "a"
+       },
+       {
+        "word": "wash",
+        "start": 4.0,
+        "end": 4.24,
+        "confidence": 1.0,
+        "punctuated_word": "wash"
+       },
+       {
+        "word": "now",
+        "start": 4.24,
+        "end": 4.56,
+        "confidence": 1.0,
+        "punctuated_word": "now"
+       },
+       {
+        "word": "or",
+        "start": 4.56,
+        "end": 4.7999997,
+        "confidence": 0.99609375,
+        "punctuated_word": "or"
+       },
+       {
+        "word": "after",
+        "start": 4.7999997,
+        "end": 5.12,
+        "confidence": 1.0,
+        "punctuated_word": "after"
+       },
+       {
+        "word": "your",
+        "start": 5.12,
+        "end": 5.3599997,
+        "confidence": 1.0,
+        "punctuated_word": "your"
+       },
+       {
+        "word": "tea",
+        "start": 5.3599997,
+        "end": 5.6,
+        "confidence": 1.0,
+        "punctuated_word": "tea?"
+       }
+      ],
+      "paragraphs": {
+       "transcript": "\nHey there, Margaret. Hi. How are you today? Would you like a wash now or after your tea?",
+       "paragraphs": [
+        {
+         "sentences": [
+          {
+           "text": "Hey there, Margaret.",
+           "start": 0.16,
+           "end": 1.52
+          },
+          {
+           "text": "Hi.",
+           "start": 1.5999999,
+           "end": 2.1599998
+          },
+          {
+           "text": "How are you today?",
+           "start": 2.1599998,
+           "end": 3.1999998
+          },
+          {
+           "text": "Would you like a wash now or after your tea?",
+           "start": 3.1999998,
+           "end": 5.6
+          }
+         ],
+         "num_words": 18,
+         "start": 0.16,
+         "end": 5.6
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ }
+}
